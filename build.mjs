@@ -71,7 +71,7 @@ function chapterPage(p, body){
   const tl = i => pages.find(x => x.chapter === i);
   return `  <section id="view-${p.page.name}">
     <div class="topbar"><a class="linkbtn" href="explain.html">← 問題解説の一覧へ</a></div>
-    <article class="prose">
+    <article class="card prose">
       <h1 class="pagetitle">${p.heading}</h1>
       <table class="facts">
         <tr><th>本番の出題数</th><td>40問中 ${e.dist[n]}問（${k}）</td></tr>
@@ -89,7 +89,7 @@ ${gloss(body)}
   </section>
 `;
 }
-const CHAPTERS_TOC = () => pages.filter(p => p.chapter).map(p => `<a class="setbtn" href="${p.file}">${R.tocLine(p.heading.replace(/^FL /, ""), "本番 " + R.exam("fl").dist[p.chapter] + "問")}</a>`).join("");
+const CHAPTERS_TOC = () => pages.filter(p => p.chapter).map(p => `<a class="chapter" href="${p.file}"><span class="t">${p.heading.replace(/^FL /, "")}</span><span class="small muted">本番${R.exam("fl").dist[p.chapter]}問</span></a>`).join("");
 const bodyOf = p => p.chapter ? chapterPage(p, src("pages/" + p.body)) : gloss(src("pages/" + p.body));
 
 for (const p of pages){

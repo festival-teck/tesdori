@@ -6180,6 +6180,10 @@ window.GLOSSARY = [
    一番上の日付が、全ページのフッターの「最終更新」に表示される。
    書き方の目安：追加したものは1行でざっくり、不具合の修正は「軽微な不具合を修正しました。」のように汎用的に書く */
 window.CHANGELOG = [
+  { date: "2026-12-19", items: [
+    "サイトの見た目と操作を、12月18日より前のデザインに戻しました（章別解説や誤答の理由など、追加した内容はそのままです）。",
+    "Web フォントの利用をやめたため、プライバシーポリシーの該当する記載を削除しました。"
+  ] },
   { date: "2026-12-18", items: [
     "サイトの見た目を、問題冊子とマークシートの形に作り直しました。",
     "解説を赤シートで隠し、めくって読めるようにしました（使わない設定もできます）。",
@@ -6230,7 +6234,7 @@ window.QUESTIONS.forEach(function(q){ if (window.FL_WHY[q.id]) q.why = window.FL
   W.EXAM_CONF = {
     fl: {
       name: "Foundation Level", short: "FL",
-      sub: "Foundation Level シラバス 2023V4.0.J02 対応",
+      sub: "Foundation Level シラバス 2023V4.0.J02 対応・非公式オリジナル問題",
       src: "出典：ISTQB® テスト技術者資格制度 Foundation Level シラバス（著作権：International Software Testing Qualifications Board）、日本語翻訳版 Version 2023V4.0.J02（著作権：JSTQB®）。",
       qvar: "QUESTIONS", svar: "MOCK_SETS",
       chapters: { 1: "テストの基礎", 2: "ソフトウェア開発ライフサイクル全体を通してのテスト", 3: "静的テスト",
@@ -6240,7 +6244,7 @@ window.QUESTIONS.forEach(function(q){ if (window.FL_WHY[q.id]) q.why = window.FL
     },
     tm: {
       name: "Advanced Level テストマネジメント", short: "AL TM",
-      sub: "Advanced Level テストマネジメント シラバス V3.0 対応",
+      sub: "Advanced Level テストマネジメント シラバス V3.0 対応・非公式オリジナル問題",
       src: "出典：ISTQB® テスト技術者資格制度 Advanced Level シラバス テストマネジメント（著作権：International Software Testing Qualifications Board）、日本語翻訳版（著作権：JSTQB®）。",
       qvar: "TM_QUESTIONS", svar: "TM_MOCK_SETS",
       chapters: { 1: "テスト活動のマネジメント", 2: "プロダクトのマネジメント", 3: "チームのマネジメント" },
@@ -6251,26 +6255,16 @@ window.QUESTIONS.forEach(function(q){ if (window.FL_WHY[q.id]) q.why = window.FL
 
   var R = W.R = {};
 
-  /* 選択肢1行分：［正誤の記号］［マークシートの楕円］［選択肢の文］。正誤の記号は CSS（.ok/.ng など）で出す */
-  R.mark = function(letter, text){ return '<span class="sym" aria-hidden="true"></span><span class="mk">' + letter + '</span><span class="ot">' + text + '</span>'; };
-  /* 赤シート：本文は HTML に入れたまま details で隠す */
-  R.sheet = function(body, open){
-    return '<details class="sheet"' + (open ? " open" : "") + '><summary><span class="s-close">赤シートをめくって解説を読む</span><span class="s-open">赤シートを戻す</span></summary><div class="under">' + body + '</div></details>';
-  };
   /* 章別解説ページがある資格（今は FL だけ）なら、章名をリンクにする */
   R.chapterLink = function(k, ch, text, cls){
     return k === "fl" ? '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="chapter-fl-' + ch + '.html">' + text + '</a>' : (cls ? '<span class="' + cls + '">' + text + '</span>' : text);
   };
-  /* 目次の1行 */
-  R.tocLine = function(title, page, sub){
-    return '<span class="li"><span class="tt">' + title + '</span><span class="ld"></span><span class="pg">' + page + '</span></span>' + (sub ? '<span class="st">' + sub + '</span>' : '');
-  };
   /* 誤答の選択肢ごとの「なぜ違うか」。why は options と同じ並びの配列（正解の位置は空文字） */
   R.whyHTML = function(q, order){
     if (!q.why) return "";
-    return '<div class="whys-h">ほかの選択肢が違う理由</div><ul class="whys">' + order.map(function(oi, n){
-      return q.why[oi] ? '<li><span class="mk">' + "ABCD"[n] + '</span><span>' + q.why[oi] + '</span></li>' : '';
-    }).join("") + '</ul>';
+    return '<div class="whys"><div class="whys-h">ほかの選択肢が違う理由</div><ul>' + order.map(function(oi, n){
+      return q.why[oi] ? '<li><b>' + "ABCD"[n] + '</b><span>' + q.why[oi] + '</span></li>' : '';
+    }).join("") + '</ul></div>';
   };
 
   R.exam = function(k){
@@ -6351,7 +6345,7 @@ window.QUESTIONS.forEach(function(q){ if (window.FL_WHY[q.id]) q.why = window.FL
     return list.sort(function(a, b){ return a.ch - b.ch; });
   };
 
-  /* 問題解説：セット一覧。文章量・節の数・K レベルは問題データから計算する */
+  /* 問題解説：セット一覧。文章量・K レベルは問題データから計算する */
   R.setStats = function(e, n){
     var l = R.setList(e, n), k = {}, chars = 0, pts = 0, num = 0;
     l.forEach(function(q){
@@ -6374,10 +6368,12 @@ window.QUESTIONS.forEach(function(q){ if (window.FL_WHY[q.id]) q.why = window.FL
         return '<tr><td>セット' + n + '</td><td class="n">' + comma(s.chars) + '字</td>' +
           (tm ? '<td class="n">' + (s.k[2] || 0) + '・' + (s.k[3] || 0) + '・' + (s.k[4] || 0) + '</td><td class="n">' + s.pts + '点</td>' : '<td class="n">' + s.num + '問</td>') + '</tr>';
       }).join("");
-      return '<div class="card"><h2>' + e.name + '（' + e.short + '）の模擬試験セット</h2><div class="toc">' + names.map(function(n){
-          return '<a class="setbtn" href="explain-' + k + '-' + n + '.html">' + R.tocLine("セット" + n, e.sets[n].length + "問", R.SET_NOTES[k][n]) + '</a>';
+      return '<div class="card"><h2>' + e.name + '（' + e.short + '）の模擬試験セット</h2><div class="small muted">模擬試験のセットごとに、問題と正解・解説をまとめて確認できます。</div>' +
+        '<div class="setgrid">' + names.map(function(n){
+          return '<a class="setbtn" style="text-decoration:none" href="explain-' + k + '-' + n + '.html"><div class="nm">セット' + n + '</div><div class="st">' + e.sets[n].length + '問</div></a>';
         }).join("") + '</div>' +
-        '<p>どのセットも、章ごとの出題数は同じです（' + Object.keys(e.dist).map(function(c){ return c + '章' + e.dist[c] + '問'; }).join("・") + '）。違うのは、読む量と' + (tm ? '、求められる K レベルです。' : '、数値や図表を扱う問題の数です。') + '</p>' +
+        '<ul class="setnotes">' + names.map(function(n){ return '<li><b>セット' + n + '</b>：' + R.SET_NOTES[k][n] + '</li>'; }).join("") + '</ul>' +
+        '<p class="small">どのセットも、章ごとの出題数は同じです（' + Object.keys(e.dist).map(function(c){ return c + '章' + e.dist[c] + '問'; }).join("・") + '）。違うのは、読む量と' + (tm ? '、求められる K レベルです。' : '、数値や図表を扱う問題の数です。') + '</p>' +
         '<table class="dist"><tr><th>セット</th><th class="n">文章量</th>' + (tm ? '<th class="n">K2・K3・K4</th><th class="n">満点</th>' : '<th class="n">数値・図表の問題</th>') + '</tr>' + rows + '</table></div>';
     }).join("");
   };
@@ -6386,18 +6382,18 @@ window.QUESTIONS.forEach(function(q){ if (window.FL_WHY[q.id]) q.why = window.FL
   R.explainSetHTML = function(k, name){
     var e = R.exam(k), list = R.setList(e, name);
     var html = '<div class="card"><h1 class="pagetitle">' + e.name + '（' + e.short + '）模擬試験 セット' + name + 'の問題と解説</h1>' +
-      '<div class="small muted">全' + list.length + '問。解説は赤シートで隠しています。自分の答えを決めてから、めくって読んでください。</div></div>';
+      '<div class="small muted">全' + list.length + '問。問題の後の「解答と解説」を開くと、正解と解説が表示されます。</div></div>';
     list.forEach(function(q, i){
       var p = e.points ? R.points(e, q) : 0;
       var ord = R.fixedOrder(q.id, q.options.length);
-      html += '<div class="card" id="q' + (i+1) + '"><div class="qhead"><h2 class="qno">問' + (i+1) + '</h2>' + R.chapterLink(k, q.ch, '第' + q.ch + '章 ' + e.chapters[q.ch], "tag") + '<span class="tag">シラバス ' + q.sec + '</span>' +
+      html += '<div class="card" id="q' + (i+1) + '"><div><span class="tag">問' + (i+1) + '</span>' + R.chapterLink(k, q.ch, '第' + q.ch + '章 ' + e.chapters[q.ch], "tag") + '<span class="tag">シラバス ' + q.sec + '</span>' +
         (p ? '<span class="tag">' + p + '点</span>' : '') + '<span class="qid">ID ' + q.id + '</span></div>' +
         '<div class="qtext">' + q.q + '</div><ol class="olist">' + ord.map(function(oi, n){
-          return '<li data-right="' + (oi === q.answer ? 1 : 0) + '">' + R.mark("ABCD"[n], q.options[oi]) + '</li>';
+          return '<li data-right="' + (oi === q.answer ? 1 : 0) + '"><b>' + "ABCD"[n] + '</b>　' + q.options[oi] + '</li>';
         }).join("") + '</ol>' +
-        R.sheet('<p class="ansline">正解：' + "ABCD"[ord.indexOf(q.answer)] + '　' + q.options[q.answer] + '</p>' +
-          '<div>' + R.explText(q, ord) + '</div>' + R.whyHTML(q, ord) + '<p class="basis">根拠：シラバス ' + q.sec + '</p>' +
-          R.reportHTML(k, q, "問題解説 セット" + name + " 問" + (i+1))) + '</div>';
+        '<details class="ans"><summary>解答と解説</summary><div style="margin-top:6px"><b>正解：' + "ABCD"[ord.indexOf(q.answer)] + '</b>　' + q.options[q.answer] + '</div>' +
+        '<div class="small" style="margin-top:6px">' + R.explText(q, ord) + '</div>' + R.whyHTML(q, ord) +
+        R.reportHTML(k, q, "問題解説 セット" + name + " 問" + (i+1)) + '</details></div>';
     });
     return html;
   };
