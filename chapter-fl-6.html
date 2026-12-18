@@ -228,10 +228,11 @@ textarea{min-height:140px;resize:vertical}
 }
 .ansline{font-weight:700;color:var(--redink);margin:0 0 6px}
 .under p{margin:0 0 10px}
-.whys{margin:12px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.whys-h{font-weight:700;font-size:.92rem;margin:18px 0 6px}
+.whys{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
 .whys li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:.92rem;line-height:1.75}
 .whys .mk{height:28px}
-.basis{font-size:.84rem;color:var(--sub);margin:10px 0 0}
+.basis,.under p.basis{font-size:.84rem;color:var(--sub);margin:12px 0 0}
 
 /* ---------- 解答用紙（模擬試験の問題番号一覧） ---------- */
 .asheet{border:1px solid var(--print);padding:12px 12px 12px 30px;margin:32px 0 16px;position:relative;color:var(--print)}
@@ -410,7 +411,7 @@ footer{font-size:.8rem;color:var(--sub);margin:56px 0 0;line-height:1.75;border-
         <tr><td>非機能テストツール</td><td>手動では難しい、または不可能な非機能テスト</td><td>1,000人が同時に使う状態を作り、応答時間を測る</td></tr>
         <tr><td>DevOps ツール</td><td>デリバリーパイプライン、作業の流れの追跡、ビルドの自動化、CI／CD</td><td>コードを提出するたびに、ビルドとテストを動かす</td></tr>
         <tr><td>コラボレーションツール</td><td>コミュニケーション</td><td>離れた場所にいるメンバーと、テスト結果を話し合う</td></tr>
-        <tr><td>スケーラビリティとデプロイの標準化を支えるツール</td><td>環境をそろえること（仮想マシン、コンテナなど）</td><td>全員が同じ構成のテスト環境を、すぐに用意する</td></tr>
+        <tr><td>拡張性・展開の標準化をサポートするツール</td><td>環境をそろえること（仮想マシン、コンテナなど）</td><td>全員が同じ構成のテスト環境を、すぐに用意する</td></tr>
         <tr><td>そのほか</td><td>テストの役に立つもの全般</td><td>表計算ソフトで、テストの進み具合をまとめる</td></tr>
       </table></div>
       <p>表計算ソフトもテストツールに数えられます。「テスト専用に作られたものだけがテストツールである」という選択肢は誤りです。</p>
@@ -495,7 +496,7 @@ footer{font-size:.8rem;color:var(--sub);margin:56px 0 0;line-height:1.75;border-
 </div>
 
 <script>window.PAGE={"name": "chapter-fl-6"};</script>
-<script src="data.js?v=f767efb9" defer></script>
-<script src="app.js?v=1b661e6f" defer></script>
+<script src="data.js?v=412ef37f" defer></script>
+<script src="app.js?v=c27fad50" defer></script>
 </body>
 </html>

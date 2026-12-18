@@ -228,10 +228,11 @@ textarea{min-height:140px;resize:vertical}
 }
 .ansline{font-weight:700;color:var(--redink);margin:0 0 6px}
 .under p{margin:0 0 10px}
-.whys{margin:12px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.whys-h{font-weight:700;font-size:.92rem;margin:18px 0 6px}
+.whys{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
 .whys li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:.92rem;line-height:1.75}
 .whys .mk{height:28px}
-.basis{font-size:.84rem;color:var(--sub);margin:10px 0 0}
+.basis,.under p.basis{font-size:.84rem;color:var(--sub);margin:12px 0 0}
 
 /* ---------- 解答用紙（模擬試験の問題番号一覧） ---------- */
 .asheet{border:1px solid var(--print);padding:12px 12px 12px 30px;margin:32px 0 16px;position:relative;color:var(--print)}
@@ -471,6 +472,8 @@ footer{font-size:.8rem;color:var(--sub);margin:56px 0 0;line-height:1.75;border-
       <p>ユーザーストーリーは、カード（書く媒体）、会話（使い方の説明）、確認（受け入れ基準）の3つの面を持ちます。よいストーリーの目安が INVEST です。独立している、交渉できる、価値がある、見積もれる、小さい、テストできる、の6つです。</p>
       <p>受け入れ基準の書き方には、Given／When／Then のような<b>シナリオ指向</b>と、箇条書きや入出力の表による<b>ルール指向</b>があります。<a class="gt" href="glossary.html#gl-%E5%8F%97%E3%81%91%E5%85%A5%E3%82%8C%E3%83%86%E3%82%B9%E3%83%88%E9%A7%86%E5%8B%95%E9%96%8B%E7%99%BA%EF%BC%88ATDD%EF%BC%89">受け入れテスト駆動開発（ATDD）</a>は、仕様化ワークショップで受け入れ基準を話し合って決め、そこからテストケースを作る順に進みます。テストケースは、まず正常な流れ、次に異常な流れ、最後に非機能の順に作ります。ストーリーの範囲を超える内容のテストケースは作りません。</p>
 
+      <p>境界値、デシジョンテーブル、カバレッジの計算を、手順に沿って練習したい場合は、<a href="calc-fl.html">計算問題の解き方</a>に例題があります。</p>
+
       <h2>間違えやすいところ</h2>
       <ol>
         <li><b>無効なパーティションの境界値を数え忘れる。</b>有効範囲が1〜100なら、0と101も境界値です。</li>
@@ -523,7 +526,7 @@ footer{font-size:.8rem;color:var(--sub);margin:56px 0 0;line-height:1.75;border-
 </div>
 
 <script>window.PAGE={"name": "chapter-fl-4"};</script>
-<script src="data.js?v=f767efb9" defer></script>
-<script src="app.js?v=1b661e6f" defer></script>
+<script src="data.js?v=412ef37f" defer></script>
+<script src="app.js?v=c27fad50" defer></script>
 </body>
 </html>

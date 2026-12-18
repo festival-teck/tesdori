@@ -228,10 +228,11 @@ textarea{min-height:140px;resize:vertical}
 }
 .ansline{font-weight:700;color:var(--redink);margin:0 0 6px}
 .under p{margin:0 0 10px}
-.whys{margin:12px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.whys-h{font-weight:700;font-size:.92rem;margin:18px 0 6px}
+.whys{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
 .whys li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:.92rem;line-height:1.75}
 .whys .mk{height:28px}
-.basis{font-size:.84rem;color:var(--sub);margin:10px 0 0}
+.basis,.under p.basis{font-size:.84rem;color:var(--sub);margin:12px 0 0}
 
 /* ---------- 解答用紙（模擬試験の問題番号一覧） ---------- */
 .asheet{border:1px solid var(--print);padding:12px 12px 12px 30px;margin:32px 0 16px;position:relative;color:var(--print)}
@@ -438,7 +439,7 @@ footer{font-size:.8rem;color:var(--sub);margin:56px 0 0;line-height:1.75;border-
       <h2>リスクマネジメント（5.2）</h2>
       <p><a class="gt" href="glossary.html#gl-%E3%83%AA%E3%82%B9%E3%82%AF">リスク</a>レベルは、起こる可能性と、起きたときの影響で決まります。掛け算で表す（定量的）ことも、高・中・低の表で表す（定性的）こともあります。</p>
       <p><a class="gt" href="glossary.html#gl-%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%83%AA%E3%82%B9%E3%82%AF">プロジェクトリスク</a>は、プロジェクトの進め方に関するものです。納品の遅れ、見積りの誤り、人手不足、対立、スコープの膨張、ツールの不足、供給者の問題が当たります。<b>プロダクトリスク</b>は、製品の品質に関するものです。機能の抜けや誤り、計算の間違い、実行時の誤り、遅い応答、脆弱性が当たります。「テスト環境の用意が遅れる」はプロジェクトリスク、「利用者が集中すると応答が遅くなる」はプロダクトリスクです。困るのが計画か、製品かで分けます。</p>
-      <p>リスクへの対応は、軽減、受容、移転、コンティンジェンシープランの4つです。テストは軽減の手段の一つで、次のような方法があります。経験とスキルの合う担当者を選ぶ。独立性のレベルを合わせる。レビューや静的解析を行う。適切な技法とカバレッジを選ぶ。影響を受ける品質特性に合ったテストタイプを選ぶ。リグレッションテストを含む動的テストを行う。</p>
+      <p>リスクへの対応は、軽減、受容、移転、コンティンジェンシー計画の4つです。テストは軽減の手段の一つで、次のような方法があります。経験とスキルの合う担当者を選ぶ。独立性のレベルを合わせる。レビューや静的解析を行う。適切な技法とカバレッジを選ぶ。影響を受ける品質特性に合ったテストタイプを選ぶ。リグレッションテストを含む動的テストを行う。</p>
 
       <h2>モニタリング、コントロール、完了（5.3）</h2>
       <p>モニタリングは情報を集めること、コントロールは集めた情報をもとに指示や是正をすること、完了は終わったテスト活動のデータを集めて、経験やテストウェアを次に生かすことです。「進捗が遅れている<b>と分かった</b>」まではモニタリング、「<b>だから</b>優先順位を見直す」からがコントロールです。</p>
@@ -503,7 +504,7 @@ footer{font-size:.8rem;color:var(--sub);margin:56px 0 0;line-height:1.75;border-
 </div>
 
 <script>window.PAGE={"name": "chapter-fl-5"};</script>
-<script src="data.js?v=f767efb9" defer></script>
-<script src="app.js?v=1b661e6f" defer></script>
+<script src="data.js?v=412ef37f" defer></script>
+<script src="app.js?v=c27fad50" defer></script>
 </body>
 </html>

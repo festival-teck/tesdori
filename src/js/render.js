@@ -46,7 +46,7 @@
   /* 誤答の選択肢ごとの「なぜ違うか」。why は options と同じ並びの配列（正解の位置は空文字） */
   R.whyHTML = function(q, order){
     if (!q.why) return "";
-    return '<ul class="whys" aria-label="ほかの選択肢が違う理由">' + order.map(function(oi, n){
+    return '<div class="whys-h">ほかの選択肢が違う理由</div><ul class="whys">' + order.map(function(oi, n){
       return q.why[oi] ? '<li><span class="mk">' + "ABCD"[n] + '</span><span>' + q.why[oi] + '</span></li>' : '';
     }).join("") + '</ul>';
   };

@@ -675,7 +675,7 @@
       else if (PAGE.name === "privacy"){ setNav(""); show("privacy"); }
       else if (PAGE.name === "contact"){ setNav(""); renderReportBox(); show("contact"); }
       else if (PAGE.name === "changelog"){ setNav(""); $("changelog-list").innerHTML = R.changelogHTML(); show("changelog"); }
-      else if (/^chapter-/.test(PAGE.name)){ setNav("explain"); show(PAGE.name); }
+      else if (/^(chapter|calc)-/.test(PAGE.name)){ setNav("explain"); show(PAGE.name); }
       else if (/^about-/.test(PAGE.name)){ setNav("about"); show(PAGE.name); }
       else { setNav(""); show(PAGE.name); }
       return;

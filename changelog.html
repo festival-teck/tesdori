@@ -228,10 +228,11 @@ textarea{min-height:140px;resize:vertical}
 }
 .ansline{font-weight:700;color:var(--redink);margin:0 0 6px}
 .under p{margin:0 0 10px}
-.whys{margin:12px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.whys-h{font-weight:700;font-size:.92rem;margin:18px 0 6px}
+.whys{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
 .whys li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:.92rem;line-height:1.75}
 .whys .mk{height:28px}
-.basis{font-size:.84rem;color:var(--sub);margin:10px 0 0}
+.basis,.under p.basis{font-size:.84rem;color:var(--sub);margin:12px 0 0}
 
 /* ---------- 解答用紙（模擬試験の問題番号一覧） ---------- */
 .asheet{border:1px solid var(--print);padding:12px 12px 12px 30px;margin:32px 0 16px;position:relative;color:var(--print)}
@@ -403,7 +404,7 @@ footer{font-size:.8rem;color:var(--sub);margin:56px 0 0;line-height:1.75;border-
     <div class="card prose">
       <h1 class="pagetitle">更新履歴</h1>
       <p class="small muted">問題の追加・修正や、機能の追加の記録です。問題の誤りのご指摘は<a href="contact.html">お問い合わせ</a>からお寄せください。</p>
-      <div id="changelog-list"><dl class="clog"><dt><time datetime="2026-12-18">2026年12月18日</time></dt><dd><ul><li>サイトの見た目を、問題冊子とマークシートの形に作り直しました。</li><li>解説を赤シートで隠し、めくって読めるようにしました（使わない設定もできます）。</li><li>模擬試験に表紙を付け、結果に章ごとの成績表（問題数・正答数・正答率）を表示するようにしました。</li><li>Foundation Level の章別解説ページを6本追加しました。</li><li>AL テストアナリスト v4.0 の試験概要ページを追加しました。</li><li>問題解説の一覧に、模擬試験セットごとの違いと使い方を追加しました。</li><li>プライバシーポリシーに、Web フォントの利用について追記しました。</li></ul></dd><dt><time datetime="2026-12-14">2026年12月14日</time></dt><dd><ul><li>フッターに、同じ運営者のほかのサイト（labfond）へのリンクを追加しました。</li><li>トップページの説明枠の見た目を見直しました。</li></ul></dd><dt><time datetime="2026-12-12">2026年12月12日</time></dt><dd><ul><li>トップページに、収録内容・おすすめの進め方・作成者の説明を追加しました。</li></ul></dd><dt><time datetime="2026-10-14">2026年10月14日</time></dt><dd><ul><li>プライバシーポリシーの広告に関する記載を更新しました。</li></ul></dd><dt><time datetime="2026-10-13">2026年10月13日</time></dt><dd><ul><li>AL テストマネジメントの問題を追加し、模擬試験をセットA〜Dの4つにしました（全225問）。</li><li>用語集に AL テストマネジメントの用語を追加しました（全103語）。</li><li>問題演習で、正答率と成績の詳細を確認できるようにしました。</li><li>問題・解説の表現を見直しました。</li><li>一部表示色やフォントサイズを修正しました。</li><li>軽微な不具合を修正しました。</li></ul></dd><dt><time datetime="2026-09-28">2026年9月28日</time></dt><dd><ul><li>サイトを公開しました。</li><li>Foundation Level（シラバス 2023V4.0.J02）：259問、模擬試験セットA〜E</li><li>Advanced Level テストマネジメント（シラバス V3.0）：143問、模擬試験セットA・B</li><li>用語集：77語</li></ul></dd></dl></div>
+      <div id="changelog-list"><dl class="clog"><dt><time datetime="2026-12-18">2026年12月18日</time></dt><dd><ul><li>サイトの見た目を、問題冊子とマークシートの形に作り直しました。</li><li>解説を赤シートで隠し、めくって読めるようにしました（使わない設定もできます）。</li><li>模擬試験に表紙を付け、結果に章ごとの成績表（問題数・正答数・正答率）を表示するようにしました。</li><li>Foundation Level の章別解説ページを6本と、計算問題の解き方の記事を追加しました。</li><li>FL の模擬試験セットA〜Eの全200問に、誤答の選択肢ごとの「なぜ違うか」を追加しました。</li><li>AL テストアナリスト v4.0 の試験概要ページを追加しました。</li><li>問題解説の一覧に、模擬試験セットごとの違いと使い方を追加しました。</li><li>プライバシーポリシーに、Web フォントの利用について追記しました。</li></ul></dd><dt><time datetime="2026-12-14">2026年12月14日</time></dt><dd><ul><li>フッターに、同じ運営者のほかのサイト（labfond）へのリンクを追加しました。</li><li>トップページの説明枠の見た目を見直しました。</li></ul></dd><dt><time datetime="2026-12-12">2026年12月12日</time></dt><dd><ul><li>トップページに、収録内容・おすすめの進め方・作成者の説明を追加しました。</li></ul></dd><dt><time datetime="2026-10-14">2026年10月14日</time></dt><dd><ul><li>プライバシーポリシーの広告に関する記載を更新しました。</li></ul></dd><dt><time datetime="2026-10-13">2026年10月13日</time></dt><dd><ul><li>AL テストマネジメントの問題を追加し、模擬試験をセットA〜Dの4つにしました（全225問）。</li><li>用語集に AL テストマネジメントの用語を追加しました（全103語）。</li><li>問題演習で、正答率と成績の詳細を確認できるようにしました。</li><li>問題・解説の表現を見直しました。</li><li>一部表示色やフォントサイズを修正しました。</li><li>軽微な不具合を修正しました。</li></ul></dd><dt><time datetime="2026-09-28">2026年9月28日</time></dt><dd><ul><li>サイトを公開しました。</li><li>Foundation Level（シラバス 2023V4.0.J02）：259問、模擬試験セットA〜E</li><li>Advanced Level テストマネジメント（シラバス V3.0）：143問、模擬試験セットA・B</li><li>用語集：77語</li></ul></dd></dl></div>
     </div>
   </section>
 
@@ -446,7 +447,7 @@ footer{font-size:.8rem;color:var(--sub);margin:56px 0 0;line-height:1.75;border-
 </div>
 
 <script>window.PAGE={"name": "changelog"};</script>
-<script src="data.js?v=f767efb9" defer></script>
-<script src="app.js?v=1b661e6f" defer></script>
+<script src="data.js?v=412ef37f" defer></script>
+<script src="app.js?v=c27fad50" defer></script>
 </body>
 </html>

@@ -20,7 +20,27 @@ const DATA = [
   "data/tm-questions-1.js", "data/tm-questions-2.js", "data/tm-questions-3.js", "data/tm-mock-sets.js",
   "data/glossary.js", "data/changelog.js", "data/report-prefill.js", "js/render.js"
 ];
-const dataJs = DATA.map(src).join("");
+/* 誤答の理由：src/data/fl-why/ch*.txt。「問題ID」の行の下に「選択肢の番号（0始まり） 理由」を並べる。
+   問題データと突き合わせ、正解に理由がある・誤答の理由が抜けている場合は止める */
+function whyJs(base){
+  const c = { window: {} }; vm.createContext(c); vm.runInContext(base, c);
+  const byId = Object.fromEntries(c.window.QUESTIONS.map(q => [q.id, q])), out = {};
+  for (const f of fs.readdirSync(path.join(ROOT, "src/data/fl-why")).sort()){
+    let id = null;
+    for (const line of src("data/fl-why/" + f).split("\n").filter(Boolean)){
+      const m = /^([0-3]) (.+)$/.exec(line);
+      if (!m){ id = line.trim(); if (!byId[id] || out[id]) throw new Error(f + "：問題IDが誤りか重複：" + line); out[id] = ["", "", "", ""]; continue; }
+      if (+m[1] === byId[id].answer || out[id][+m[1]]) throw new Error(f + "：" + id + " の " + m[1] + " は正解か重複");
+      out[id][+m[1]] = m[2].replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    }
+  }
+  for (const id of Object.values(c.window.MOCK_SETS).flat())
+    if (!out[id] || out[id].filter(Boolean).length !== 3) throw new Error("誤答の理由が足りない：" + id);
+  return "/* 誤答の選択肢ごとの理由（options と同じ並び。正解の位置は空） */\nwindow.FL_WHY = " + JSON.stringify(out) + ";\nwindow.QUESTIONS.forEach(function(q){ if (window.FL_WHY[q.id]) q.why = window.FL_WHY[q.id]; });\n";
+}
+const base = DATA.map(src);
+base.splice(DATA.indexOf("js/render.js"), 0, whyJs(base.join("")));
+const dataJs = base.join("");
 const appJs = src("js/app.js");
 const ver = s => crypto.createHash("md5").update(s).digest("hex").slice(0, 8);
 

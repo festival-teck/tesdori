@@ -228,10 +228,11 @@ textarea{min-height:140px;resize:vertical}
 }
 .ansline{font-weight:700;color:var(--redink);margin:0 0 6px}
 .under p{margin:0 0 10px}
-.whys{margin:12px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.whys-h{font-weight:700;font-size:.92rem;margin:18px 0 6px}
+.whys{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
 .whys li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:.92rem;line-height:1.75}
 .whys .mk{height:28px}
-.basis{font-size:.84rem;color:var(--sub);margin:10px 0 0}
+.basis,.under p.basis{font-size:.84rem;color:var(--sub);margin:12px 0 0}
 
 /* ---------- 解答用紙（模擬試験の問題番号一覧） ---------- */
 .asheet{border:1px solid var(--print);padding:12px 12px 12px 30px;margin:32px 0 16px;position:relative;color:var(--print)}
@@ -395,6 +396,7 @@ footer{font-size:.8rem;color:var(--sub);margin:56px 0 0;line-height:1.75;border-
     <div class="card">
       <h2>Foundation Level（FL）の章別解説</h2>
       <div class="toc"><a class="setbtn" href="chapter-fl-1.html"><span class="li"><span class="tt">第1章　テストの基礎：エラー・欠陥・故障と、テスト活動の分け方</span><span class="ld"></span><span class="pg">本番 8問</span></span></a><a class="setbtn" href="chapter-fl-2.html"><span class="li"><span class="tt">第2章　開発ライフサイクルとテスト：テストレベルとテストタイプの違い</span><span class="ld"></span><span class="pg">本番 6問</span></span></a><a class="setbtn" href="chapter-fl-3.html"><span class="li"><span class="tt">第3章　静的テスト：レビューの種別と役割の覚え方</span><span class="ld"></span><span class="pg">本番 4問</span></span></a><a class="setbtn" href="chapter-fl-4.html"><span class="li"><span class="tt">第4章　テスト分析と設計：技法の選び方と、間違えやすいところ</span><span class="ld"></span><span class="pg">本番 11問</span></span></a><a class="setbtn" href="chapter-fl-5.html"><span class="li"><span class="tt">第5章　テスト活動のマネジメント：見積り・優先順位・リスクの解き方</span><span class="ld"></span><span class="pg">本番 9問</span></span></a><a class="setbtn" href="chapter-fl-6.html"><span class="li"><span class="tt">第6章　テストツール：種類と、自動化の利点・リスク</span><span class="ld"></span><span class="pg">本番 2問</span></span></a></div>
+      <p>数え方でつまずく場合は、<a href="calc-fl.html">計算問題の解き方（境界値・デシジョンテーブル・カバレッジ）</a>もあわせて読んでください。</p>
     </div>
     <div id="explain-list"><div class="card"><h2>Foundation Level（FL）の模擬試験セット</h2><div class="toc"><a class="setbtn" href="explain-fl-A.html"><span class="li"><span class="tt">セットA</span><span class="ld"></span><span class="pg">40問</span></span><span class="st">最初の1回に。今の実力と、苦手な章を知るために使います。</span></a><a class="setbtn" href="explain-fl-B.html"><span class="li"><span class="tt">セットB</span><span class="ld"></span><span class="pg">40問</span></span><span class="st">苦手な章を解き直した後に。A と同じ配分で、別の問題が出ます。</span></a><a class="setbtn" href="explain-fl-C.html"><span class="li"><span class="tt">セットC</span><span class="ld"></span><span class="pg">40問</span></span><span class="st">技法の選び分けを確かめたいときに。デシジョンテーブルの問題が、A・B より1問多くあります。</span></a><a class="setbtn" href="explain-fl-D.html"><span class="li"><span class="tt">セットD</span><span class="ld"></span><span class="pg">40問</span></span><span class="st">文章量が最も少ないセットです。時間を短めに区切る練習にも向きます。</span></a><a class="setbtn" href="explain-fl-E.html"><span class="li"><span class="tt">セットE</span><span class="ld"></span><span class="pg">40問</span></span><span class="st">文章量が最も多いセットです。本番前に、60分の時間配分を確かめるために残しておきます。</span></a></div><p>どのセットも、章ごとの出題数は同じです（1章8問・2章6問・3章4問・4章11問・5章9問・6章2問）。違うのは、読む量と、数値や図表を扱う問題の数です。</p><table class="dist"><tr><th>セット</th><th class="n">文章量</th><th class="n">数値・図表の問題</th></tr><tr><td>セットA</td><td class="n">6,276字</td><td class="n">7問</td></tr><tr><td>セットB</td><td class="n">6,206字</td><td class="n">3問</td></tr><tr><td>セットC</td><td class="n">6,061字</td><td class="n">5問</td></tr><tr><td>セットD</td><td class="n">5,917字</td><td class="n">4問</td></tr><tr><td>セットE</td><td class="n">6,652字</td><td class="n">4問</td></tr></table></div><div class="card"><h2>Advanced Level テストマネジメント（AL TM）の模擬試験セット</h2><div class="toc"><a class="setbtn" href="explain-tm-A.html"><span class="li"><span class="tt">セットA</span><span class="ld"></span><span class="pg">50問</span></span><span class="st">最初の1回に。4セットの中で文章量が最も少なく、シラバスを一通り読んだ後の確認に向きます。</span></a><a class="setbtn" href="explain-tm-B.html"><span class="li"><span class="tt">セットB</span><span class="ld"></span><span class="pg">50問</span></span><span class="st">A の復習が終わった後に。分量と K レベルの構成は A とほぼ同じです。</span></a><a class="setbtn" href="explain-tm-C.html"><span class="li"><span class="tt">セットC</span><span class="ld"></span><span class="pg">50問</span></span><span class="st">長い場面設定を読んで判断する練習に。A・B より文章量が3割以上増えます。</span></a><a class="setbtn" href="explain-tm-D.html"><span class="li"><span class="tt">セットD</span><span class="ld"></span><span class="pg">50問</span></span><span class="st">仕上げに。K3・K4 の問題が27問と最も多いセットです。120分を計って解いてください。</span></a></div><p>どのセットも、章ごとの出題数は同じです（1章26問・2章15問・3章9問）。違うのは、読む量と、求められる K レベルです。</p><table class="dist"><tr><th>セット</th><th class="n">文章量</th><th class="n">K2・K3・K4</th><th class="n">満点</th></tr><tr><td>セットA</td><td class="n">9,973字</td><td class="n">32・7・11</td><td class="n">79点</td></tr><tr><td>セットB</td><td class="n">10,768字</td><td class="n">32・6・12</td><td class="n">80点</td></tr><tr><td>セットC</td><td class="n">14,244字</td><td class="n">26・8・16</td><td class="n">90点</td></tr><tr><td>セットD</td><td class="n">14,254字</td><td class="n">23・10・17</td><td class="n">94点</td></tr></table></div></div>
     <div class="card prose">
@@ -402,7 +404,7 @@ footer{font-size:.8rem;color:var(--sub);margin:56px 0 0;line-height:1.75;border-
       <ol>
         <li><b>先に時間を計って解く。</b>解説を先に読むと、分かったつもりになりやすくなります。<a href="index.html">問題演習</a>の「模擬試験」で、表紙から始めてください。</li>
         <li><b>章ごとの成績を見る。</b>合計点より、65%に届かなかった章に注目します。FL の第6章は2問しかないので、1問の間違いで50%になります。問題数の少ない章は、正答率だけで苦手と決めないでください。</li>
-        <li><b>間違えた問題は、選んだ理由も思い出す。</b>解説は赤シートで隠してあります。めくる前に「なぜその選択肢を選んだか」を言葉にすると、用語の取り違えなのか、問題文の読み落としなのかが分かります。</li>
+        <li><b>間違えた問題は、選んだ理由も思い出す。</b>解説は赤シートで隠してあります。FL のセットでは、誤答の選択肢ごとに違う理由も載せています。めくる前に「なぜその選択肢を選んだか」を言葉にすると、用語の取り違えなのか、問題文の読み落としなのかが分かります。</li>
         <li><b>苦手な章を解き直してから、次のセットへ進む。</b>セット同士で同じ問題は出ないので、次のセットの点数で、解き直しの効果を確かめられます。</li>
       </ol>
       <h2>難易度の見方</h2>
@@ -445,7 +447,7 @@ footer{font-size:.8rem;color:var(--sub);margin:56px 0 0;line-height:1.75;border-
 </div>
 
 <script>window.PAGE={"name": "explain"};</script>
-<script src="data.js?v=f767efb9" defer></script>
-<script src="app.js?v=1b661e6f" defer></script>
+<script src="data.js?v=412ef37f" defer></script>
+<script src="app.js?v=c27fad50" defer></script>
 </body>
 </html>

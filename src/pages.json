@@ -182,6 +182,17 @@
     "heading": "FL 第6章　テストツール：種類と、自動化の利点・リスク"
   },
   {
+    "file": "calc-fl.html",
+    "page": {
+      "name": "calc-fl"
+    },
+    "title": "FL 計算問題の解き方：境界値・デシジョンテーブル・カバレッジ｜テスドリ",
+    "description": "JSTQB FL の計算問題を解く手順。境界値分析（2値・3値）の数え方と重なりの消し方、デシジョンテーブルの列の減らし方、ステートメント・ブランチカバレッジの計算を例題で説明します。",
+    "nav": "explain",
+    "ads": true,
+    "body": "calc-fl.html"
+  },
+  {
     "file": "about-ta-v4.html",
     "page": {
       "name": "about-ta-v4"
