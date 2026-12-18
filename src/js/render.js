@@ -8,7 +8,7 @@
   W.EXAM_CONF = {
     fl: {
       name: "Foundation Level", short: "FL",
-      sub: "Foundation Level シラバス 2023V4.0.J02 対応・非公式オリジナル問題",
+      sub: "Foundation Level シラバス 2023V4.0.J02 対応",
       src: "出典：ISTQB® テスト技術者資格制度 Foundation Level シラバス（著作権：International Software Testing Qualifications Board）、日本語翻訳版 Version 2023V4.0.J02（著作権：JSTQB®）。",
       qvar: "QUESTIONS", svar: "MOCK_SETS",
       chapters: { 1: "テストの基礎", 2: "ソフトウェア開発ライフサイクル全体を通してのテスト", 3: "静的テスト",
@@ -18,7 +18,7 @@
     },
     tm: {
       name: "Advanced Level テストマネジメント", short: "AL TM",
-      sub: "Advanced Level テストマネジメント シラバス V3.0 対応・非公式オリジナル問題",
+      sub: "Advanced Level テストマネジメント シラバス V3.0 対応",
       src: "出典：ISTQB® テスト技術者資格制度 Advanced Level シラバス テストマネジメント（著作権：International Software Testing Qualifications Board）、日本語翻訳版（著作権：JSTQB®）。",
       qvar: "TM_QUESTIONS", svar: "TM_MOCK_SETS",
       chapters: { 1: "テスト活動のマネジメント", 2: "プロダクトのマネジメント", 3: "チームのマネジメント" },
@@ -28,6 +28,24 @@
   };
 
   var R = W.R = {};
+
+  /* 選択肢1行分：［正誤の記号］［マークシートの楕円］［選択肢の文］。正誤の記号は CSS（.ok/.ng など）で出す */
+  R.mark = function(letter, text){ return '<span class="sym" aria-hidden="true"></span><span class="mk">' + letter + '</span><span class="ot">' + text + '</span>'; };
+  /* 赤シート：本文は HTML に入れたまま details で隠す */
+  R.sheet = function(body, open){
+    return '<details class="sheet"' + (open ? " open" : "") + '><summary><span class="s-close">赤シートをめくって解説を読む</span><span class="s-open">赤シートを戻す</span></summary><div class="under">' + body + '</div></details>';
+  };
+  /* 目次の1行 */
+  R.tocLine = function(title, page, sub){
+    return '<span class="li"><span class="tt">' + title + '</span><span class="ld"></span><span class="pg">' + page + '</span></span>' + (sub ? '<span class="st">' + sub + '</span>' : '');
+  };
+  /* 誤答の選択肢ごとの「なぜ違うか」。why は options と同じ並びの配列（正解の位置は空文字） */
+  R.whyHTML = function(q, order){
+    if (!q.why) return "";
+    return '<ul class="whys" aria-label="ほかの選択肢が違う理由">' + order.map(function(oi, n){
+      return q.why[oi] ? '<li><span class="mk">' + "ABCD"[n] + '</span><span>' + q.why[oi] + '</span></li>' : '';
+    }).join("") + '</ul>';
+  };
 
   R.exam = function(k){
     var c = W.EXAM_CONF[k], e = {};
@@ -111,9 +129,8 @@
   R.explainListHTML = function(){
     return Object.keys(W.EXAM_CONF).map(function(k){
       var e = R.exam(k), names = Object.keys(e.sets);
-      return '<div class="card"><h2>' + e.name + '（' + e.short + '）</h2><div class="small muted">模擬試験のセットごとに、問題と正解・解説をまとめて確認できます。</div>' +
-        '<div class="setgrid">' + names.map(function(n){
-          return '<a class="setbtn" style="text-decoration:none" href="explain-' + k + '-' + n + '.html"><div class="nm">セット' + n + '</div><div class="st">' + e.sets[n].length + '問</div></a>';
+      return '<div class="card"><h2>' + e.name + '（' + e.short + '）</h2><div class="toc">' + names.map(function(n){
+          return '<a class="setbtn" href="explain-' + k + '-' + n + '.html">' + R.tocLine("セット" + n, e.sets[n].length + "問") + '</a>';
         }).join("") + '</div></div>';
     }).join("");
   };
@@ -122,18 +139,18 @@
   R.explainSetHTML = function(k, name){
     var e = R.exam(k), list = R.setList(e, name);
     var html = '<div class="card"><h1 class="pagetitle">' + e.name + '（' + e.short + '）模擬試験 セット' + name + 'の問題と解説</h1>' +
-      '<div class="small muted">全' + list.length + '問。問題の後の「解答と解説」を開くと、正解と解説が表示されます。</div></div>';
+      '<div class="small muted">全' + list.length + '問。解説は赤シートで隠しています。自分の答えを決めてから、めくって読んでください。</div></div>';
     list.forEach(function(q, i){
       var p = e.points ? R.points(e, q) : 0;
       var ord = R.fixedOrder(q.id, q.options.length);
-      html += '<div class="card" id="q' + (i+1) + '"><div><span class="tag">問' + (i+1) + '</span><span class="tag">第' + q.ch + '章 ' + e.chapters[q.ch] + '</span><span class="tag">シラバス ' + q.sec + '</span>' +
+      html += '<div class="card" id="q' + (i+1) + '"><div class="qhead"><h2 class="qno">問' + (i+1) + '</h2><span class="tag">第' + q.ch + '章 ' + e.chapters[q.ch] + '</span><span class="tag">シラバス ' + q.sec + '</span>' +
         (p ? '<span class="tag">' + p + '点</span>' : '') + '<span class="qid">ID ' + q.id + '</span></div>' +
         '<div class="qtext">' + q.q + '</div><ol class="olist">' + ord.map(function(oi, n){
-          return '<li data-right="' + (oi === q.answer ? 1 : 0) + '"><b>' + "ABCD"[n] + '</b>　' + q.options[oi] + '</li>';
+          return '<li data-right="' + (oi === q.answer ? 1 : 0) + '">' + R.mark("ABCD"[n], q.options[oi]) + '</li>';
         }).join("") + '</ol>' +
-        '<details class="ans"><summary>解答と解説</summary><div style="margin-top:6px"><b>正解：' + "ABCD"[ord.indexOf(q.answer)] + '</b>　' + q.options[q.answer] + '</div>' +
-        '<div class="small" style="margin-top:6px">' + R.explText(q, ord) + '</div>' +
-        R.reportHTML(k, q, "問題解説 セット" + name + " 問" + (i+1)) + '</details></div>';
+        R.sheet('<p class="ansline">正解：' + "ABCD"[ord.indexOf(q.answer)] + '　' + q.options[q.answer] + '</p>' +
+          '<div>' + R.explText(q, ord) + '</div>' + R.whyHTML(q, ord) + '<p class="basis">根拠：シラバス ' + q.sec + '</p>' +
+          R.reportHTML(k, q, "問題解説 セット" + name + " 問" + (i+1))) + '</div>';
     });
     return html;
   };

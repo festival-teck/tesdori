@@ -1,4 +1,5 @@
 // テスドリのビルド：  node build.mjs          … src/ から公開用ファイルをリポジトリ直下へ書き出す
+//                     node build.mjs --preview 出力先.html … 全ページ入りの確認用1ファイル
 //                     node build.mjs --check  … 書き出さずに、今あるファイルと一致するかだけ確認する
 // 直下の *.html・data.js・app.js・sitemap.xml は生成物。直接編集せず、src/ を直してビルドすること。
 import fs from "node:fs";
@@ -61,6 +62,19 @@ for (const p of pages){
 }
 out["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   pages.filter(p => !p.noindex).map(p => `  <url><loc>${SITE}${p.page.name === "index" ? "" : p.file}</loc></url>\n`).join("") + "</urlset>\n";
+
+/* 確認用：全ページを1ファイルにまとめたプレビュー（公開しない。計測・広告タグは入れない） */
+const pv = process.argv.indexOf("--preview");
+if (pv > 0){
+  const bodies = [...new Set(pages.map(p => p.body))].map(b => fill(src("pages/" + b), new Proxy({}, { has: () => true, get: () => "" }))
+    .replace(/(<section id="view-(?!top")[^"]*")(?: class="hidden")?/g, '$1 class="hidden"')).join("\n");
+  let h = out["index.html"].replace(/<!-- Google tag[\s\S]*?<\/script>\s*<script>[\s\S]*?<\/script>\n/, "").replace(ADS, "").replace(/<link rel="canonical".*\n/, "");
+  h = h.replace(/(<main id="main">)[\s\S]*?(<\/main>)/, (m, a, b) => a + "\n" + bodies + b)
+    .replace(/<script src="data\.js[\s\S]*?<script src="app\.js.*\n/, () => `<script>window.PREVIEW=true;</script>\n<script>${dataJs}</script>\n<script>${appJs}</script>\n`);
+  fs.writeFileSync(process.argv[pv + 1], h);
+  console.log("プレビュー：" + process.argv[pv + 1]);
+  process.exit(0);
+}
 
 const check = process.argv.includes("--check");
 let diff = 0;
