@@ -51,6 +51,8 @@ vm.runInContext(dataJs, ctx);
 const R = ctx.window.R;
 
 const NAV = [["practice", "index.html", "問題演習"], ["explain", "explain.html", "問題解説"], ["about", "about.html", "JSTQBとは"], ["glossary", "glossary.html", "用語集"]];
+/* 検索エンジンに伝える URL。Cloudflare が /about.html を /about へ転送するので、転送先の .html なしにそろえる */
+const pageUrl = p => SITE + (p.page.name === "index" ? "" : p.file.replace(/\.html$/, ""));
 const layout = src("layout.html");
 const pages = JSON.parse(src("pages.json"));
 const out = { "data.js": dataJs, "app.js": appJs };
@@ -92,7 +94,7 @@ const bodyOf = p => p.chapter ? chapterPage(p, src("pages/" + p.body)) : gloss(s
 
 for (const p of pages){
   const isTop = p.page.name === "index";
-  const url = SITE + (isTop ? "" : p.file);
+  const url = pageUrl(p);
   const main = fill(bodyOf(p), {
     get CHAPTERS_TOC(){ return CHAPTERS_TOC(); },
     get EXPLAIN_SET(){ return R.explainSetHTML(p.page.exam, p.page.set); },
@@ -116,7 +118,7 @@ for (const p of pages){
   if (p.noindex && p.ads) throw new Error(p.file + "：noindex のページに AdSense を置いている");
 }
 out["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  pages.filter(p => !p.noindex).map(p => `  <url><loc>${SITE}${p.page.name === "index" ? "" : p.file}</loc></url>\n`).join("") + "</urlset>\n";
+  pages.filter(p => !p.noindex).map(p => `  <url><loc>${pageUrl(p)}</loc></url>\n`).join("") + "</urlset>\n";
 
 /* 確認用：全ページを1ファイルにまとめたプレビュー（公開しない。計測・広告タグは入れない） */
 const pv = process.argv.indexOf("--preview");
