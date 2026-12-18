@@ -15,8 +15,8 @@
     "page": {
       "name": "explain"
     },
-    "title": "JSTQB 模擬試験の問題解説｜テスドリ",
-    "description": "JSTQB FL・AL テストマネジメントの模擬試験セットごとに、問題と正解・解説をまとめて確認できます。",
+    "title": "JSTQB 問題解説：FL の章別解説と、模擬試験セットの選び方｜テスドリ",
+    "description": "JSTQB FL の章別解説6本と、FL・AL テストマネジメントの模擬試験セットごとの解説。セットの文章量や出題される節の違い、使う順番もまとめています。",
     "nav": "explain",
     "ads": true,
     "body": "explain.html"
@@ -102,6 +102,95 @@
     "description": "テスドリのプライバシーポリシーと免責事項。",
     "ads": true,
     "body": "privacy.html"
+  },
+  {
+    "file": "chapter-fl-1.html",
+    "page": {
+      "name": "chapter-fl-1"
+    },
+    "title": "FL 第1章 テストの基礎：エラー・欠陥・故障と、テスト活動の分け方｜テスドリ",
+    "description": "FL シラバス第1章の解説。エラー・欠陥・故障・根本原因、品質保証とテスト、テスト分析とテスト設計の境目など、混同しやすい用語を例と表で整理します。",
+    "nav": "explain",
+    "ads": true,
+    "body": "chapter-fl-1.html",
+    "chapter": 1,
+    "heading": "FL 第1章　テストの基礎：エラー・欠陥・故障と、テスト活動の分け方"
+  },
+  {
+    "file": "chapter-fl-2.html",
+    "page": {
+      "name": "chapter-fl-2"
+    },
+    "title": "FL 第2章 開発ライフサイクルとテスト：テストレベルとテストタイプの違い｜テスドリ",
+    "description": "FL シラバス第2章の解説。TDD・ATDD・BDD の違い、5つのテストレベル、4つのテストタイプ、確認テストとリグレッションテストを、予約サイトの例で説明します。",
+    "nav": "explain",
+    "ads": true,
+    "body": "chapter-fl-2.html",
+    "chapter": 2,
+    "heading": "FL 第2章　開発ライフサイクルとテスト：テストレベルとテストタイプの違い"
+  },
+  {
+    "file": "chapter-fl-3.html",
+    "page": {
+      "name": "chapter-fl-3"
+    },
+    "title": "FL 第3章 静的テスト：レビューの種別と役割の覚え方｜テスドリ",
+    "description": "FL シラバス第3章の解説。静的テストと動的テストの違い、レビュープロセスの5つの活動、レビューの役割と4つの種別を、取り違えやすい点とあわせて表で整理します。",
+    "nav": "explain",
+    "ads": true,
+    "body": "chapter-fl-3.html",
+    "chapter": 3,
+    "heading": "FL 第3章　静的テスト：レビューの種別と役割の覚え方"
+  },
+  {
+    "file": "chapter-fl-4.html",
+    "page": {
+      "name": "chapter-fl-4"
+    },
+    "title": "FL 第4章 テスト分析と設計：技法の選び方と、間違えやすいところ｜テスドリ",
+    "description": "FL シラバス第4章の解説。仕様の書かれ方から技法を選ぶ方法と、境界値分析（2値・3値）、デシジョンテーブル、状態遷移、カバレッジの数え方を例題で説明します。",
+    "nav": "explain",
+    "ads": true,
+    "body": "chapter-fl-4.html",
+    "chapter": 4,
+    "heading": "FL 第4章　テスト分析と設計：技法の選び方と、間違えやすいところ"
+  },
+  {
+    "file": "chapter-fl-5.html",
+    "page": {
+      "name": "chapter-fl-5"
+    },
+    "title": "FL 第5章 テスト活動のマネジメント：見積り・優先順位・リスクの解き方｜テスドリ",
+    "description": "FL シラバス第5章の解説。三点見積りなど4つの見積り技法、依存関係のある優先順位付け、開始基準と終了基準、プロジェクトリスクとプロダクトリスクの区別を例題で説明します。",
+    "nav": "explain",
+    "ads": true,
+    "body": "chapter-fl-5.html",
+    "chapter": 5,
+    "heading": "FL 第5章　テスト活動のマネジメント：見積り・優先順位・リスクの解き方"
+  },
+  {
+    "file": "chapter-fl-6.html",
+    "page": {
+      "name": "chapter-fl-6"
+    },
+    "title": "FL 第6章 テストツール：種類と、自動化の利点・リスク｜テスドリ",
+    "description": "FL シラバス第6章の解説。9種類のテストツールが何を助けるのか、テスト自動化の利点とリスクをどう見分けるのかを、通販サイトの例で説明します。",
+    "nav": "explain",
+    "ads": true,
+    "body": "chapter-fl-6.html",
+    "chapter": 6,
+    "heading": "FL 第6章　テストツール：種類と、自動化の利点・リスク"
+  },
+  {
+    "file": "about-ta-v4.html",
+    "page": {
+      "name": "about-ta-v4"
+    },
+    "title": "JSTQB AL テストアナリスト v4.0 の試験概要｜テスドリ",
+    "description": "JSTQB Advanced Level テストアナリスト（CTAL-TA）Version 4.0 の試験概要。問題数、配点、合格点、章ごとの出題数、実施期間、受験資格を、公式資料をもとにまとめました。",
+    "nav": "about",
+    "ads": true,
+    "body": "about-ta-v4.html"
   },
   {
     "file": "explain-fl-A.html",

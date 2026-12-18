@@ -615,11 +615,11 @@
       '<h2 style="margin-top:24px">章ごとの成績</h2>' +
       '<table class="dist"><tr><th>章</th><th class="n">問題数</th><th class="n">正答数</th><th class="n">正答率</th>' + (EX.points ? '<th class="n">得点</th>' : '') + '</tr>' + Object.keys(MOCK_DIST).map(function(k){
         var c = byCh[k] || { ok:0, n:0, p:0, max:0 };
-        return '<tr><td>第' + k + '章　' + CHAPTERS[k] + '</td><td class="n">' + c.n + '</td><td class="n">' + c.ok + '</td><td class="n' + (c.n && c.ok / c.n < PASS_RATE ? ' low' : '') + '">' + rate(c.ok, c.n) + '</td>' +
+        return '<tr><td>' + R.chapterLink(EX.key, +k, '第' + k + '章　' + CHAPTERS[k]) + '</td><td class="n">' + c.n + '</td><td class="n">' + c.ok + '</td><td class="n' + (c.n && c.ok / c.n < PASS_RATE ? ' low' : '') + '">' + rate(c.ok, c.n) + '</td>' +
           (EX.points ? '<td class="n">' + c.p + ' / ' + c.max + '</td>' : '') + '</tr>';
       }).join("") + '<tr class="total"><td>合計</td><td class="n">' + mock.list.length + '</td><td class="n">' + correct + '</td><td class="n">' + rate(correct, mock.list.length) + '</td>' +
         (EX.points ? '<td class="n">' + pts + ' / ' + maxPts + '</td>' : '') + '</tr></table>' +
-      '<p class="small muted">赤い数字は、正答率が65%に届かなかった章です。</p>' +
+      '<p class="small muted">赤い数字は、正答率が65%に届かなかった章です。' + (EX.key === "fl" ? '章の名前を押すと、その章の解説ページが開きます。' : '') + '</p>' +
       '<div class="small muted" style="margin-top:12px">番号を押すとその問題の解説へ移動します（○：正解、×：不正解・未解答）</div>' +
       '<div class="grid">' + mock.list.map(function(q, i){
         var st = mock.ans[i] === q.answer ? "正解" : (mock.ans[i] === null ? "未解答" : "不正解");
@@ -675,12 +675,19 @@
       else if (PAGE.name === "privacy"){ setNav(""); show("privacy"); }
       else if (PAGE.name === "contact"){ setNav(""); renderReportBox(); show("contact"); }
       else if (PAGE.name === "changelog"){ setNav(""); $("changelog-list").innerHTML = R.changelogHTML(); show("changelog"); }
-      else if (["notfound","howto","faq","operator"].indexOf(PAGE.name) >= 0){ setNav(""); show(PAGE.name); }
+      else if (/^chapter-/.test(PAGE.name)){ setNav("explain"); show(PAGE.name); }
+      else if (/^about-/.test(PAGE.name)){ setNav("about"); show(PAGE.name); }
+      else { setNav(""); show(PAGE.name); }
       return;
     }
     var parts = (location.hash || "").replace("#", "").split("/");
     var key = parts[0];
-    if (EXAMS[key]){ selectExam(key); tab = "choice"; setNav("practice"); goHome(); return; }
+    if (EXAMS[key]){ selectExam(key); tab = "choice"; setNav("practice"); goHome();
+      /* #fl/ch4 のように章が付いていれば、その章の4択を始める（章別解説ページからのリンク） */
+      var cm = /^ch(\d)$/.exec(parts[1] || "");
+      if (cm && CHAPTERS[cm[1]]) startPractice(byType("choice").filter(function(q){ return q.ch === +cm[1]; }));
+      return;
+    }
     /* 以前の #explain などのURLで来た場合は、新しいページへ移動する */
     if (key === "explain"){ goPage(parts[2] ? "explain-" + parts[1] + "-" + parts[2] + ".html" : "explain.html", true); return; }
     if (key === "about" || key === "glossary"){ goPage(key + ".html", true); return; }

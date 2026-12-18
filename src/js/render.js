@@ -35,6 +35,10 @@
   R.sheet = function(body, open){
     return '<details class="sheet"' + (open ? " open" : "") + '><summary><span class="s-close">赤シートをめくって解説を読む</span><span class="s-open">赤シートを戻す</span></summary><div class="under">' + body + '</div></details>';
   };
+  /* 章別解説ページがある資格（今は FL だけ）なら、章名をリンクにする */
+  R.chapterLink = function(k, ch, text, cls){
+    return k === "fl" ? '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="chapter-fl-' + ch + '.html">' + text + '</a>' : (cls ? '<span class="' + cls + '">' + text + '</span>' : text);
+  };
   /* 目次の1行 */
   R.tocLine = function(title, page, sub){
     return '<span class="li"><span class="tt">' + title + '</span><span class="ld"></span><span class="pg">' + page + '</span></span>' + (sub ? '<span class="st">' + sub + '</span>' : '');
@@ -125,13 +129,34 @@
     return list.sort(function(a, b){ return a.ch - b.ch; });
   };
 
-  /* 問題解説：セット一覧 */
+  /* 問題解説：セット一覧。文章量・節の数・K レベルは問題データから計算する */
+  R.setStats = function(e, n){
+    var l = R.setList(e, n), k = {}, chars = 0, pts = 0, num = 0;
+    l.forEach(function(q){
+      chars += stripTags(q.q).length + stripTags(q.options.join("")).length;
+      k[q.k] = (k[q.k] || 0) + 1; pts += R.points(e, q);
+      if (/<table|<pre/.test(q.q) || q.options.filter(function(o){ o = stripTags(o); return /^\d/.test(o) && o.length <= 22; }).length >= 3) num++;
+    });
+    return { n: l.length, chars: chars, k: k, pts: pts, num: num };
+  };
+  function comma(n){ return String(n).replace(/(\d)(?=(\d{3})+$)/g, "$1,"); }
+  R.SET_NOTES = {
+    fl: { A: "最初の1回に。今の実力と、苦手な章を知るために使います。", B: "苦手な章を解き直した後に。A と同じ配分で、別の問題が出ます。", C: "技法の選び分けを確かめたいときに。デシジョンテーブルの問題が、A・B より1問多くあります。", D: "文章量が最も少ないセットです。時間を短めに区切る練習にも向きます。", E: "文章量が最も多いセットです。本番前に、60分の時間配分を確かめるために残しておきます。" },
+    tm: { A: "最初の1回に。4セットの中で文章量が最も少なく、シラバスを一通り読んだ後の確認に向きます。", B: "A の復習が終わった後に。分量と K レベルの構成は A とほぼ同じです。", C: "長い場面設定を読んで判断する練習に。A・B より文章量が3割以上増えます。", D: "仕上げに。K3・K4 の問題が27問と最も多いセットです。120分を計って解いてください。" }
+  };
   R.explainListHTML = function(){
     return Object.keys(W.EXAM_CONF).map(function(k){
-      var e = R.exam(k), names = Object.keys(e.sets);
-      return '<div class="card"><h2>' + e.name + '（' + e.short + '）</h2><div class="toc">' + names.map(function(n){
-          return '<a class="setbtn" href="explain-' + k + '-' + n + '.html">' + R.tocLine("セット" + n, e.sets[n].length + "問") + '</a>';
-        }).join("") + '</div></div>';
+      var e = R.exam(k), names = Object.keys(e.sets), tm = k === "tm";
+      var rows = names.map(function(n){
+        var s = R.setStats(e, n);
+        return '<tr><td>セット' + n + '</td><td class="n">' + comma(s.chars) + '字</td>' +
+          (tm ? '<td class="n">' + (s.k[2] || 0) + '・' + (s.k[3] || 0) + '・' + (s.k[4] || 0) + '</td><td class="n">' + s.pts + '点</td>' : '<td class="n">' + s.num + '問</td>') + '</tr>';
+      }).join("");
+      return '<div class="card"><h2>' + e.name + '（' + e.short + '）の模擬試験セット</h2><div class="toc">' + names.map(function(n){
+          return '<a class="setbtn" href="explain-' + k + '-' + n + '.html">' + R.tocLine("セット" + n, e.sets[n].length + "問", R.SET_NOTES[k][n]) + '</a>';
+        }).join("") + '</div>' +
+        '<p>どのセットも、章ごとの出題数は同じです（' + Object.keys(e.dist).map(function(c){ return c + '章' + e.dist[c] + '問'; }).join("・") + '）。違うのは、読む量と' + (tm ? '、求められる K レベルです。' : '、数値や図表を扱う問題の数です。') + '</p>' +
+        '<table class="dist"><tr><th>セット</th><th class="n">文章量</th>' + (tm ? '<th class="n">K2・K3・K4</th><th class="n">満点</th>' : '<th class="n">数値・図表の問題</th>') + '</tr>' + rows + '</table></div>';
     }).join("");
   };
 
@@ -143,7 +168,7 @@
     list.forEach(function(q, i){
       var p = e.points ? R.points(e, q) : 0;
       var ord = R.fixedOrder(q.id, q.options.length);
-      html += '<div class="card" id="q' + (i+1) + '"><div class="qhead"><h2 class="qno">問' + (i+1) + '</h2><span class="tag">第' + q.ch + '章 ' + e.chapters[q.ch] + '</span><span class="tag">シラバス ' + q.sec + '</span>' +
+      html += '<div class="card" id="q' + (i+1) + '"><div class="qhead"><h2 class="qno">問' + (i+1) + '</h2>' + R.chapterLink(k, q.ch, '第' + q.ch + '章 ' + e.chapters[q.ch], "tag") + '<span class="tag">シラバス ' + q.sec + '</span>' +
         (p ? '<span class="tag">' + p + '点</span>' : '') + '<span class="qid">ID ' + q.id + '</span></div>' +
         '<div class="qtext">' + q.q + '</div><ol class="olist">' + ord.map(function(oi, n){
           return '<li data-right="' + (oi === q.answer ? 1 : 0) + '">' + R.mark("ABCD"[n], q.options[oi]) + '</li>';

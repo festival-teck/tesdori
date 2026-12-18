@@ -36,10 +36,45 @@ const pages = JSON.parse(src("pages.json"));
 const out = { "data.js": dataJs, "app.js": appJs };
 const fill = (t, v) => t.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => { if (!(k in v)) throw new Error("未定義の差し込み：" + m); return v[k]; });
 
+/* 本文中の [[用語]] を用語集へのリンクにする（用語集にない言葉は止める） */
+const terms = new Set(ctx.window.GLOSSARY.map(g => g.term));
+const gloss = s => s.replace(/\[\[(.+?)\]\]/g, (m, t) => { if (!terms.has(t)) throw new Error("用語集にない：" + t); return `<a class="gt" href="glossary.html#gl-${encodeURIComponent(t)}">${t}</a>`; });
+/* 章別解説ページの枠（見出し・出題数の表・関連リンク）。数字は data から計算する */
+const FL_K = { 1: [2, 6, 0], 2: [2, 4, 0], 3: [2, 2, 0], 4: [0, 6, 5], 5: [1, 5, 3], 6: [1, 1, 0] };   /* ISTQB Exam Structures and Rules Tables v1.18（2026-05-27） */
+const FL_MIN = { 1: 180, 2: 130, 3: 80, 4: 390, 5: 335, 6: 20 };   /* シラバス 2023V4.0.J02 の学習時間 */
+function chapterPage(p, body){
+  const n = p.chapter, e = R.exam("fl"), all = e.questions.filter(q => q.ch === n), by = t => all.filter(q => q.type === t).length;
+  const k = FL_K[n].map((c, i) => c ? `K${i + 1} が${c}問` : "").filter(Boolean).join("、");
+  const sets = Object.keys(e.sets).map(s => { const l = R.setList(e, s), at = l.findIndex(q => q.ch === n) + 1; return `<li><a href="explain-fl-${s}.html#q${at}">セット${s} の問${at}〜${at + l.filter(q => q.ch === n).length - 1}</a></li>`; }).join("");
+  const tl = i => pages.find(x => x.chapter === i);
+  return `  <section id="view-${p.page.name}">
+    <div class="topbar"><a class="linkbtn" href="explain.html">← 問題解説の一覧へ</a></div>
+    <article class="prose">
+      <h1 class="pagetitle">${p.heading}</h1>
+      <table class="facts">
+        <tr><th>本番の出題数</th><td>40問中 ${e.dist[n]}問（${k}）</td></tr>
+        <tr><th>シラバスの学習時間</th><td>${FL_MIN[n]}分</td></tr>
+        <tr><th>当サイトの問題</th><td>4択 ${by("choice")}問${by("calc") ? "、計算 " + by("calc") + "問" : ""}${by("written") ? "、記述 " + by("written") + "問" : ""}</td></tr>
+      </table>
+${gloss(body)}
+      <h2>この章の問題を解く</h2>
+      <p><a class="btn primary bigbtn" href="index.html#fl/ch${n}">第${n}章の4択 ${by("choice")}問を解く</a></p>
+      <p>模擬試験のセットでは、次の位置にこの章の問題があります。</p>
+      <ul class="cols">${sets}</ul>
+      <nav class="chnav" aria-label="前後の章">${n > 1 ? `<a href="${tl(n - 1).file}">前の章：${tl(n - 1).heading.replace(/：.*/, "")}</a>` : "<span></span>"}${n < 6 ? `<a href="${tl(n + 1).file}">次の章：${tl(n + 1).heading.replace(/：.*/, "")}</a>` : ""}</nav>
+      <p class="small muted">この解説は、JSTQB Foundation Level シラバス Version 2023V4.0.J02 をもとに当サイトが独自に書いたものです。かっこ内の数字はシラバスの節番号です。出題数と K レベルの内訳は、ISTQB の Exam Structures and Rules Tables v1.18（2026年5月27日付）によります。正式な内容は<a href="https://jstqb.jp/dl/JSTQB-SyllabusFoundation_VersionV40.J02.pdf" target="_blank" rel="noopener">公式シラバス</a>でご確認ください。例題はすべてオリジナルです。</p>
+    </article>
+  </section>
+`;
+}
+const CHAPTERS_TOC = () => pages.filter(p => p.chapter).map(p => `<a class="setbtn" href="${p.file}">${R.tocLine(p.heading.replace(/^FL /, ""), "本番 " + R.exam("fl").dist[p.chapter] + "問")}</a>`).join("");
+const bodyOf = p => p.chapter ? chapterPage(p, src("pages/" + p.body)) : gloss(src("pages/" + p.body));
+
 for (const p of pages){
   const isTop = p.page.name === "index";
   const url = SITE + (isTop ? "" : p.file);
-  const main = fill(src("pages/" + p.body), {
+  const main = fill(bodyOf(p), {
+    get CHAPTERS_TOC(){ return CHAPTERS_TOC(); },
     get EXPLAIN_SET(){ return R.explainSetHTML(p.page.exam, p.page.set); },
     get EXPLAIN_LIST(){ return R.explainListHTML(); },
     get CHANGELOG(){ return R.changelogHTML(); },
@@ -66,7 +101,7 @@ out["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 /* 確認用：全ページを1ファイルにまとめたプレビュー（公開しない。計測・広告タグは入れない） */
 const pv = process.argv.indexOf("--preview");
 if (pv > 0){
-  const bodies = [...new Set(pages.map(p => p.body))].map(b => fill(src("pages/" + b), new Proxy({}, { has: () => true, get: () => "" }))
+  const bodies = pages.filter((p, i) => pages.findIndex(x => x.body === p.body) === i).map(p => fill(bodyOf(p), new Proxy({ CHAPTERS_TOC: CHAPTERS_TOC() }, { has: () => true, get: (t, k) => t[k] || "" }))
     .replace(/(<section id="view-(?!top")[^"]*")(?: class="hidden")?/g, '$1 class="hidden"')).join("\n");
   let h = out["index.html"].replace(/<!-- Google tag[\s\S]*?<\/script>\s*<script>[\s\S]*?<\/script>\n/, "").replace(ADS, "").replace(/<link rel="canonical".*\n/, "");
   h = h.replace(/(<main id="main">)[\s\S]*?(<\/main>)/, (m, a, b) => a + "\n" + bodies + b)
