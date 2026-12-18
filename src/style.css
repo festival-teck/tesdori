@@ -28,6 +28,15 @@ header{margin:4px 0 12px}
 header h1,header .sitename{font-size:24px;line-height:1.3;letter-spacing:.03em;margin:0;cursor:pointer;font-weight:800}
 @media (max-width:520px){header h1,header .sitename{font-size:22px}}
 .pick-h{font-size:1rem;margin:20px 0 10px}
+.top-guide{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;line-height:1.85;font-size:.92rem}
+.top-guide h2{font-size:1.05rem;margin:22px 0 8px}
+.top-guide h2:first-child{margin-top:0}
+.top-guide p{margin:0 0 10px}
+.top-guide ul,.top-guide ol{margin:6px 0 10px;padding-left:1.4em}
+.top-guide table{border-collapse:collapse;width:100%;font-size:.88rem;margin:6px 0 12px}
+.top-guide th,.top-guide td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.top-guide th{color:var(--muted);font-weight:600}
+.top-guide a{color:var(--accent)}
 .pagetitle{font-size:1.15rem;margin:0 0 4px}
 a{color:var(--accent)}
 header a.sitename{color:inherit;text-decoration:none;display:block}
@@ -213,7 +222,7 @@ footer{font-size:.75rem;color:var(--muted);margin:32px 0 8px;line-height:1.6;bor
 .gnav a{color:#fff;text-decoration:none;text-align:center;padding:10px 2px;font-size:.88rem;font-weight:600;border-right:1px solid rgba(255,255,255,.15)}
 .gnav a:last-child{border-right:0}
 .gnav a.on{background:#2f6fde}
-.intro{display:flex;gap:10px;align-items:flex-start;background:var(--ok-weak);border:2px solid var(--ok);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:.9rem}
+.intro{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 2px;margin-bottom:14px;font-size:.88rem;color:var(--muted)}
 .intro .ic{font-size:1.6rem;line-height:1}
 .prose h2{margin-top:18px}
 .prose p,.prose li{font-size:.95rem}

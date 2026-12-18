@@ -49,7 +49,7 @@ for (const p of pages){
     TITLE: p.title, DESC: p.description, OGTYPE: isTop ? "website" : "article",
     BASE: p.file === "404.html" ? `<base href="${SITE}">\n` : "",
     HEADLINKS: p.noindex ? '<meta name="robots" content="noindex">\n' : `<link rel="canonical" href="${url}">\n<meta property="og:url" content="${url}">\n`,
-    CSS: src(isTop ? "style.index.css" : "style.css"),
+    CSS: src("style.css"),
     ADS: p.ads ? ADS : "",
     SITENAME: (t => isTop ? `<h1>${t}</h1>` : `<div>${t}</div>`)('<a class="sitename" id="home-link" href="index.html">テスドリ</a>'),
     NAV: NAV.map(([k, h, t]) => `    <a href="${h}" data-nav="${k}"${k === p.nav ? ' class="on" aria-current="page"' : ""}>${t}</a>\n`).join(""),

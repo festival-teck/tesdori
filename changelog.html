@@ -54,6 +54,15 @@ header{margin:4px 0 12px}
 header h1,header .sitename{font-size:24px;line-height:1.3;letter-spacing:.03em;margin:0;cursor:pointer;font-weight:800}
 @media (max-width:520px){header h1,header .sitename{font-size:22px}}
 .pick-h{font-size:1rem;margin:20px 0 10px}
+.top-guide{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;line-height:1.85;font-size:.92rem}
+.top-guide h2{font-size:1.05rem;margin:22px 0 8px}
+.top-guide h2:first-child{margin-top:0}
+.top-guide p{margin:0 0 10px}
+.top-guide ul,.top-guide ol{margin:6px 0 10px;padding-left:1.4em}
+.top-guide table{border-collapse:collapse;width:100%;font-size:.88rem;margin:6px 0 12px}
+.top-guide th,.top-guide td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.top-guide th{color:var(--muted);font-weight:600}
+.top-guide a{color:var(--accent)}
 .pagetitle{font-size:1.15rem;margin:0 0 4px}
 a{color:var(--accent)}
 header a.sitename{color:inherit;text-decoration:none;display:block}
@@ -239,7 +248,7 @@ footer{font-size:.75rem;color:var(--muted);margin:32px 0 8px;line-height:1.6;bor
 .gnav a{color:#fff;text-decoration:none;text-align:center;padding:10px 2px;font-size:.88rem;font-weight:600;border-right:1px solid rgba(255,255,255,.15)}
 .gnav a:last-child{border-right:0}
 .gnav a.on{background:#2f6fde}
-.intro{display:flex;gap:10px;align-items:flex-start;background:var(--ok-weak);border:2px solid var(--ok);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:.9rem}
+.intro{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 2px;margin-bottom:14px;font-size:.88rem;color:var(--muted)}
 .intro .ic{font-size:1.6rem;line-height:1}
 .prose h2{margin-top:18px}
 .prose p,.prose li{font-size:.95rem}
@@ -272,7 +281,6 @@ button.opt:not(:disabled):not(.sel):hover{background:var(--opt-hover)}
 .gl-item.flash{animation:glflash 1.6s ease-out}
 .gl-item:focus{outline:none}
 </style>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8669900012623128" crossorigin="anonymous"></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
@@ -312,7 +320,7 @@ button.opt:not(:disabled):not(.sel):hover{background:var(--opt-hover)}
     <div class="card prose">
       <h1 class="pagetitle">更新履歴</h1>
       <p class="small muted">問題の追加・修正や、機能の追加の記録です。問題の誤りのご指摘は<a href="contact.html">お問い合わせ</a>からお寄せください。</p>
-      <div id="changelog-list"><dl class="clog"><dt><time datetime="2026-10-13">2026年10月13日</time></dt><dd><ul><li>AL テストマネジメントの問題を追加し、模擬試験をセットA〜Dの4つにしました（全225問）。</li><li>用語集に AL テストマネジメントの用語を追加しました（全103語）。</li><li>問題演習で、正答率と成績の詳細を確認できるようにしました。</li><li>問題・解説の表現を見直しました。</li><li>一部表示色やフォントサイズを修正しました。</li><li>軽微な不具合を修正しました。</li></ul></dd><dt><time datetime="2026-09-28">2026年9月28日</time></dt><dd><ul><li>サイトを公開しました。</li><li>Foundation Level（シラバス 2023V4.0.J02）：259問、模擬試験セットA〜E</li><li>Advanced Level テストマネジメント（シラバス V3.0）：143問、模擬試験セットA・B</li><li>用語集：77語</li></ul></dd></dl></div>
+      <div id="changelog-list"><dl class="clog"><dt><time datetime="2026-12-14">2026年12月14日</time></dt><dd><ul><li>フッターに、同じ運営者のほかのサイト（labfond）へのリンクを追加しました。</li><li>トップページの説明枠の見た目を見直しました。</li></ul></dd><dt><time datetime="2026-12-12">2026年12月12日</time></dt><dd><ul><li>トップページに、収録内容・おすすめの進め方・作成者の説明を追加しました。</li></ul></dd><dt><time datetime="2026-10-14">2026年10月14日</time></dt><dd><ul><li>プライバシーポリシーの広告に関する記載を更新しました。</li></ul></dd><dt><time datetime="2026-10-13">2026年10月13日</time></dt><dd><ul><li>AL テストマネジメントの問題を追加し、模擬試験をセットA〜Dの4つにしました（全225問）。</li><li>用語集に AL テストマネジメントの用語を追加しました（全103語）。</li><li>問題演習で、正答率と成績の詳細を確認できるようにしました。</li><li>問題・解説の表現を見直しました。</li><li>一部表示色やフォントサイズを修正しました。</li><li>軽微な不具合を修正しました。</li></ul></dd><dt><time datetime="2026-09-28">2026年9月28日</time></dt><dd><ul><li>サイトを公開しました。</li><li>Foundation Level（シラバス 2023V4.0.J02）：259問、模擬試験セットA〜E</li><li>Advanced Level テストマネジメント（シラバス V3.0）：143問、模擬試験セットA・B</li><li>用語集：77語</li></ul></dd></dl></div>
     </div>
   </section>
 
@@ -349,13 +357,13 @@ button.opt:not(:disabled):not(.sel):hover{background:var(--opt-hover)}
       <p><span id="footer-src">出典：ISTQB® テスト技術者資格制度 Foundation Level シラバス、Advanced Level シラバス テストマネジメント（著作権：International Software Testing Qualifications Board）およびその日本語翻訳版（著作権：JSTQB®）。</span>問題の根拠として節番号を示しています。内容は必ず公式シラバスでご確認ください。</p>
       <p>ISTQB® および JSTQB® は、各団体の商標または登録商標です。</p>
     </div>
-    <p class="fupd">最終更新：2026年10月13日（<a href="changelog.html">更新履歴</a>）</p>
+    <p class="fupd">最終更新：2026年12月14日（<a href="changelog.html">更新履歴</a>）</p>
     <p class="fcopy">© 2026 テスドリ</p>
   </footer>
 </div>
 
 <script>window.PAGE={"name": "changelog"};</script>
-<script src="data.js?v=dd25aa1e" defer></script>
+<script src="data.js?v=9b1fdd42" defer></script>
 <script src="app.js?v=85614d84" defer></script>
 </body>
 </html>
