@@ -1,0 +1,172 @@
+/* 資格ごとの設定と、HTMLを組み立てる共通の関数。
+   ブラウザでも、ビルド時（node）でも同じ関数を使うので、書き出したHTMLと画面の表示が必ず一致する。 */
+(function(){
+  "use strict";
+  var W = typeof window !== "undefined" ? window : global.window;
+
+  /* dist は本番の章ごとの出題数（FL：ISTQB CTFL v4.0、TM：ISTQB CTAL-TM v3.0 の試験構成） */
+  W.EXAM_CONF = {
+    fl: {
+      name: "Foundation Level", short: "FL",
+      sub: "Foundation Level シラバス 2023V4.0.J02 対応・非公式オリジナル問題",
+      src: "出典：ISTQB® テスト技術者資格制度 Foundation Level シラバス（著作権：International Software Testing Qualifications Board）、日本語翻訳版 Version 2023V4.0.J02（著作権：JSTQB®）。",
+      qvar: "QUESTIONS", svar: "MOCK_SETS",
+      chapters: { 1: "テストの基礎", 2: "ソフトウェア開発ライフサイクル全体を通してのテスト", 3: "静的テスト",
+                  4: "テスト分析と設計", 5: "テスト活動のマネジメント", 6: "テストツール" },
+      dist: { 1:8, 2:6, 3:4, 4:11, 5:9, 6:2 }, minutes: 60, points: false,
+      storeKey: "jstqb-fl-progress-v1"
+    },
+    tm: {
+      name: "Advanced Level テストマネジメント", short: "AL TM",
+      sub: "Advanced Level テストマネジメント シラバス V3.0 対応・非公式オリジナル問題",
+      src: "出典：ISTQB® テスト技術者資格制度 Advanced Level シラバス テストマネジメント（著作権：International Software Testing Qualifications Board）、日本語翻訳版（著作権：JSTQB®）。",
+      qvar: "TM_QUESTIONS", svar: "TM_MOCK_SETS",
+      chapters: { 1: "テスト活動のマネジメント", 2: "プロダクトのマネジメント", 3: "チームのマネジメント" },
+      dist: { 1:26, 2:15, 3:9 }, minutes: 120, points: true,
+      storeKey: "jstqb-altm-progress-v1"
+    }
+  };
+
+  var R = W.R = {};
+
+  R.exam = function(k){
+    var c = W.EXAM_CONF[k], e = {};
+    for (var p in c) e[p] = c[p];
+    e.key = k;
+    e.questions = W[c.qvar] || [];
+    e.sets = W[c.svar] || {};
+    return e;
+  };
+
+  /* 配点：学習目標のKレベルから決める（K2=1点、K3=2点、K4=3点）。k がない問題は1点 */
+  R.points = function(e, q){ return e.points ? ({ 3: 2, 4: 3 }[q.k] || 1) : 1; };
+
+  /* 問題IDから毎回同じ並び順を作る（解説ページで正解の位置が偏らないように） */
+  R.fixedOrder = function(id, n){
+    var h = 2166136261;
+    for (var i = 0; i < id.length; i++){ h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); }
+    var rnd = function(){ h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+    var a = []; for (var j = 0; j < n; j++) a.push(j);
+    for (var k = n - 1; k > 0; k--){ var r = Math.floor(rnd() * (k + 1)); var t = a[k]; a[k] = a[r]; a[r] = t; }
+    return a;
+  };
+
+  /* 解説の「1つ目」「2つ目と4つ目」などを、画面に表示している選択肢の記号（A〜D）に置き換える */
+  R.explText = function(q, order){
+    var s = q.expl;
+    if (q.type !== "choice" || !order) return s;
+    var L = function(d){ return "ABCD"[order.indexOf(+d - 1)]; };
+    s = s.replace(/([1-4])つ目と([1-4])つ目/g, "$1と$2つ目");
+    return s.replace(/([1-4](?:[・と][1-4])*)つ目/g, function(m, g){
+      var sep = g.indexOf("と") >= 0 ? "と" : "・";
+      return "選択肢" + g.split(/[・と]/).map(L).sort().join(sep);
+    });
+  };
+
+  /* ---------- 問題の誤りの報告 ---------- */
+  function stripTags(h){ return String(h).replace(/<br\s*\/?>/g, " ").replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim(); }
+  /* 報告用の文面。q は "fl:4-36" の形。問題が見つからなければ null */
+  R.reportInfo = function(qparam, where){
+    var m = /^([a-z]+):([\w-]+)$/.exec(qparam || "");
+    if (!m || !W.EXAM_CONF[m[1]]) return null;
+    var e = R.exam(m[1]), q = null;
+    e.questions.forEach(function(x){ if (x.id === m[2]) q = x; });
+    if (!q) return null;
+    var head = stripTags(q.q);
+    return "【問題・解説の誤り】\n" +
+      "資格：" + e.name + "（" + e.short + "）\n" +
+      "問題ID：" + q.id + "（第" + q.ch + "章／シラバス " + q.sec + "）\n" +
+      (where ? "表示していた場所：" + String(where).slice(0, 60) + "\n" : "") +
+      "問題文の冒頭：" + (head.length > 50 ? head.slice(0, 50) + "…" : head) + "\n" +
+      "誤りだと思う点：";
+  };
+  /* 各問題の「誤りを報告」リンク。Googleフォームの事前入力URL（REPORT_PREFILL）があれば、そこへ直接つなぐ */
+  R.reportHTML = function(k, q, where){
+    var href;
+    if (W.REPORT_PREFILL) href = W.REPORT_PREFILL.replace("__TEXT__", encodeURIComponent(R.reportInfo(k + ":" + q.id, where) || ""));
+    else href = "contact.html?q=" + encodeURIComponent(k + ":" + q.id) + "&w=" + encodeURIComponent(where || "");
+    return '<div><a class="report" href="' + href + '" target="_blank" rel="noopener">この問題の誤りを報告する（新しいタブ）</a></div>';
+  };
+
+  /* ---------- 更新履歴 ---------- */
+  function fmtDate(d){ var p = d.split("-"); return +p[0] + "年" + (+p[1]) + "月" + (+p[2]) + "日"; }
+  R.lastUpdate = function(){ var c = W.CHANGELOG || []; return c.length ? fmtDate(c[0].date) : ""; };
+  R.changelogHTML = function(){
+    var c = W.CHANGELOG || [];
+    if (!c.length) return '<p class="small muted">まだ記録はありません。</p>';
+    return '<dl class="clog">' + c.map(function(x){
+      return '<dt><time datetime="' + x.date + '">' + fmtDate(x.date) + '</time></dt><dd><ul>' +
+        x.items.map(function(t){ return '<li>' + t + '</li>'; }).join("") + '</ul></dd>';
+    }).join("") + '</dl>';
+  };
+
+  R.setList = function(e, name){
+    var byId = {};
+    e.questions.forEach(function(q){ byId[q.id] = q; });
+    var list = (e.sets[name] || []).map(function(id){ return byId[id]; }).filter(Boolean);
+    return list.sort(function(a, b){ return a.ch - b.ch; });
+  };
+
+  /* 問題解説：セット一覧 */
+  R.explainListHTML = function(){
+    return Object.keys(W.EXAM_CONF).map(function(k){
+      var e = R.exam(k), names = Object.keys(e.sets);
+      return '<div class="card"><h2>' + e.name + '（' + e.short + '）</h2><div class="small muted">模擬試験のセットごとに、問題と正解・解説をまとめて確認できます。</div>' +
+        '<div class="setgrid">' + names.map(function(n){
+          return '<a class="setbtn" style="text-decoration:none" href="explain-' + k + '-' + n + '.html"><div class="nm">セット' + n + '</div><div class="st">' + e.sets[n].length + '問</div></a>';
+        }).join("") + '</div></div>';
+    }).join("");
+  };
+
+  /* 問題解説：セットごとの問題と解答・解説 */
+  R.explainSetHTML = function(k, name){
+    var e = R.exam(k), list = R.setList(e, name);
+    var html = '<div class="card"><h1 class="pagetitle">' + e.name + '（' + e.short + '）模擬試験 セット' + name + 'の問題と解説</h1>' +
+      '<div class="small muted">全' + list.length + '問。問題の後の「解答と解説」を開くと、正解と解説が表示されます。</div></div>';
+    list.forEach(function(q, i){
+      var p = e.points ? R.points(e, q) : 0;
+      var ord = R.fixedOrder(q.id, q.options.length);
+      html += '<div class="card" id="q' + (i+1) + '"><div><span class="tag">問' + (i+1) + '</span><span class="tag">第' + q.ch + '章 ' + e.chapters[q.ch] + '</span><span class="tag">シラバス ' + q.sec + '</span>' +
+        (p ? '<span class="tag">' + p + '点</span>' : '') + '<span class="qid">ID ' + q.id + '</span></div>' +
+        '<div class="qtext">' + q.q + '</div><ol class="olist">' + ord.map(function(oi, n){
+          return '<li data-right="' + (oi === q.answer ? 1 : 0) + '"><b>' + "ABCD"[n] + '</b>　' + q.options[oi] + '</li>';
+        }).join("") + '</ol>' +
+        '<details class="ans"><summary>解答と解説</summary><div style="margin-top:6px"><b>正解：' + "ABCD"[ord.indexOf(q.answer)] + '</b>　' + q.options[q.answer] + '</div>' +
+        '<div class="small" style="margin-top:6px">' + R.explText(q, ord) + '</div>' +
+        R.reportHTML(k, q, "問題解説 セット" + name + " 問" + (i+1)) + '</details></div>';
+    });
+    return html;
+  };
+
+  /* 用語集 */
+  R.glossary = function(){
+    return (W.GLOSSARY || []).slice().sort(function(a, b){ return a.yomi.localeCompare(b.yomi, "ja"); });
+  };
+  R.glossaryCats = function(){
+    var cats = ["すべて"];
+    (W.GLOSSARY || []).forEach(function(g){ if (cats.indexOf(g.cat) < 0) cats.push(g.cat); });
+    return cats;
+  };
+  R.glossaryCatsHTML = function(cur){
+    return R.glossaryCats().map(function(c){
+      return '<button class="chip' + (c === cur ? " on" : "") + '" data-cat="' + c + '" aria-pressed="' + (c === cur) + '">' + c + '</button>';
+    }).join("");
+  };
+  R.glossaryListHTML = function(cat, kw){
+    var norm = function(t){ return (t.normalize ? t.normalize("NFKC") : t).toLowerCase(); };   /* 全角・半角の違いを無視 */
+    kw = norm((kw || "").trim());
+    var hit = R.glossary().filter(function(g){
+      if (cat !== "すべて" && g.cat !== cat) return false;
+      if (!kw) return true;
+      return norm([g.term, g.yomi, g.en, g.def, g.note || ""].join(" ")).indexOf(kw) >= 0;
+    });
+    return hit.length ? hit.map(function(g){
+      return '<div class="gl-item" id="gl-' + encodeURIComponent(g.term) + '">' +
+        '<div class="gl-head"><h2 class="gl-term">' + g.term + '</h2><span class="gl-en">' + g.en + '</span></div>' +
+        '<div class="gl-def">' + g.def + '</div>' +
+        (g.note ? '<div class="gl-note"><span class="gl-note-h">現場では</span>' + g.note + '</div>' : '') +
+        '<div class="gl-meta"><span class="gl-chip">' + g.cat + '</span><span class="gl-chip">シラバス ' + g.sec + '</span>' +
+        (g.see && g.see.length ? '<span class="gl-see">関連：' + g.see.map(function(t){ return '<a href="#gl-' + encodeURIComponent(t) + '" data-see="' + t + '">' + t + '</a>'; }).join("、") + '</span>' : '') + '</div></div>';
+    }).join("") : '<div class="small muted">該当する用語がありません。</div>';
+  };
+})();

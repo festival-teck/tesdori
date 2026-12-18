@@ -1,0 +1,4 @@
+/src/*
+  X-Robots-Tag: noindex
+/build.mjs
+  X-Robots-Tag: noindex

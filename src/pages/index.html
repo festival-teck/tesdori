@@ -1,0 +1,126 @@
+  <!-- トップ（資格の選択） -->
+  <section id="view-top">
+    <div class="intro"><div>JSTQB認定テスト技術者資格の合格を目指す方のための、非公式の練習問題サイトです。問題はシラバスをもとに独自に作成しています。間違っている場合やご要望などは<a href="contact.html">お問い合わせ</a>からお願いします。</div></div>
+    <h2 class="pick-h">学習する資格を選んでください</h2>
+    <button class="chapter exam" data-exam="fl"><div style="flex:1"><div class="t">Foundation Level（FL）</div>
+      <div class="small muted">シラバス 2023V4.0.J02 ／ 模擬試験 40問・60分</div></div></button>
+    <button class="chapter exam" data-exam="tm"><div style="flex:1"><div class="t">Advanced Level テストマネジメント（AL TM）</div>
+      <div class="small muted">シラバス V3.0 ／ 模擬試験 50問・120分</div></div></button>
+    <section class="top-guide" aria-label="テスドリについて">
+      <h2>テスドリでできること</h2>
+      <p>テスドリは、ソフトウェアテストの資格「JSTQB認定テスト技術者資格」の学習用に作った、無料の練習問題サイトです。会員登録は不要で、解いた結果はお使いのブラウザの中に保存されます。</p>
+      <table>
+        <tr><th>資格</th><th>収録問題</th><th>模擬試験</th></tr>
+        <tr><td>Foundation Level（FL）</td><td>全6章・259問（4択212問、計算41問、記述6問）</td><td>40問・60分</td></tr>
+        <tr><td>Advanced Level テストマネジメント（AL TM）</td><td>全3章・225問（4択208問、計算12問、記述5問）</td><td>50問・120分</td></tr>
+      </table>
+      <ul>
+        <li><b>章ごとの演習</b>：シラバスの章ごとに解けます。間違えた問題だけを解き直すこともできます。</li>
+        <li><b>計算問題</b>：境界値分析のテストケース数、ステートメント・ブランチカバレッジ、三点見積りによるテスト工数など、数値を入力して答える問題です。</li>
+        <li><b>根拠の節番号つき</b>：すべての問題に、もとになったシラバスの節番号と解説をつけています。</li>
+        <li><b>模擬試験</b>：本番と同じ問題数・制限時間で、時間配分の練習ができます。</li>
+      </ul>
+      <h2>おすすめの進め方</h2>
+      <ol>
+        <li>まず<a href="explain.html">問題解説</a>で章の要点をつかむ</li>
+        <li>章ごとの演習で解き、間違えた問題だけをくり返す</li>
+        <li>仕上げに模擬試験を解いて、合格ラインに届いているかを確かめる</li>
+      </ol>
+      <p>わからない言葉は<a href="glossary.html">用語集</a>（103語）で引けます。JSTQBの試験の概要は<a href="about.html">JSTQBとは</a>にまとめています。</p>
+      <h2>作っている人</h2>
+      <p>ソフトウェアテストの現場で働くQAエンジニアのFDが、実務の経験をもとに問題を作っています。問題はすべてオリジナルで、実際の試験問題ではありません。誤りに気づいたときは<a href="contact.html">お問い合わせ</a>から教えてください。確認して修正し、<a href="changelog.html">更新履歴</a>に記録します。</p>
+    </section>
+  </section>
+
+  <!-- ホーム -->
+  <section id="view-home" class="hidden">
+    <nav class="tabs" id="tabs">
+      <button class="tab" data-tab="choice">4択</button>
+      <button class="tab" data-tab="calc">計算</button>
+      <button class="tab" data-tab="written">記述</button>
+      <button class="tab" data-tab="mock">模擬試験</button>
+    </nav>
+
+    <div class="card resume hidden" id="mock-resume"></div>
+    <div id="pane-practice">
+      <div class="opts-line">
+        <label><input type="checkbox" id="only-wrong"> 間違えた問題だけ</label>
+        <label><input type="checkbox" id="shuffle" checked> 出題順をシャッフル</label>
+      </div>
+      <div class="notice hidden" id="written-note"><b>本来の試験では記述式の問題は出題されません。</b><br>自分の言葉で説明できるかどうかで、理解が身についているかを確かめる練習としてお使いください。</div>
+      <div id="chapters"></div>
+      <button class="btn primary" id="start-all">全章からまとめて解く</button>
+    </div>
+
+    <div id="pane-mock" class="hidden">
+      <div class="card">
+        <h2 id="mock-title"></h2>
+        <div class="small" id="mock-desc"></div>
+      </div>
+      <div class="card">
+        <h2>セット</h2>
+        <div class="small muted">問題が固定されたセットです。セット同士で同じ問題は出ません。</div>
+        <div id="mock-sets" class="setgrid"></div>
+      </div>
+      <div class="card">
+        <h2>完全ランダム</h2>
+        <div class="small muted" id="mock-random-desc"></div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn primary" id="mock-random">完全ランダムで始める</button>
+        </div>
+      </div>
+      <div class="card" id="mock-history"></div>
+    </div>
+
+    <div class="row" style="margin-top:16px">
+      <button class="btn small" id="reset">成績をリセット</button>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- 練習（1問ずつ正誤表示） -->
+  <section id="view-quiz" class="hidden">
+    <div class="topbar">
+      <span class="progress" id="q-progress"></span>
+      <span class="qscore"><span id="q-score"></span><button class="btn small" id="q-report" type="button">成績詳細</button></span>
+      <button class="btn small" id="quit">やめる</button>
+    </div>
+    <div class="card" id="q-card"></div>
+  </section>
+
+  <!-- 模擬試験（最後にまとめて採点） -->
+  <section id="view-mock" class="hidden">
+    <div class="topbar">
+      <span class="progress" id="m-progress"></span>
+      <span class="timer" id="m-timer"></span>
+    </div>
+    <div class="card" id="m-card"></div>
+    <div class="row" style="justify-content:space-between">
+      <button class="btn" id="m-prev">← 前へ</button>
+      <button class="btn" id="m-next">次へ →</button>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="legend"><span><i style="background:var(--accent-weak);border-color:var(--accent)"></i>解答済み</span><span><i style="background:#e0a100;border-color:#e0a100;border-radius:50%"></i>見直し</span><span><i style="outline:2px solid var(--accent)"></i>表示中</span></div>
+      <div class="grid" id="m-grid"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary" id="m-submit">解答を提出して採点する</button>
+        <button class="btn" id="m-abort">中断する（あとで再開）</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 結果 -->
+  <section id="view-result" class="hidden">
+    <div class="card" id="result"></div>
+  </section>
+

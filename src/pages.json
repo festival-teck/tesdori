@@ -1,0 +1,234 @@
+[
+  {
+    "file": "index.html",
+    "page": {
+      "name": "index"
+    },
+    "title": "テスドリ｜JSTQB 練習問題（FL・AL テストマネジメント）",
+    "description": "JSTQB認定テスト技術者資格の Foundation Level と Advanced Level テストマネジメントに対応した非公式のオリジナル練習問題。4択・計算・記述の章別演習と、本番形式の模擬試験。",
+    "nav": "practice",
+    "ads": true,
+    "body": "index.html"
+  },
+  {
+    "file": "explain.html",
+    "page": {
+      "name": "explain"
+    },
+    "title": "JSTQB 模擬試験の問題解説｜テスドリ",
+    "description": "JSTQB FL・AL テストマネジメントの模擬試験セットごとに、問題と正解・解説をまとめて確認できます。",
+    "nav": "explain",
+    "ads": true,
+    "body": "explain.html"
+  },
+  {
+    "file": "about.html",
+    "page": {
+      "name": "about"
+    },
+    "title": "JSTQBとは｜テスドリ",
+    "description": "JSTQB認定テスト技術者資格とは何か、資格の体系、試験の形式（Foundation Level・Advanced Level テストマネジメント）をまとめています。",
+    "nav": "about",
+    "ads": true,
+    "body": "about.html"
+  },
+  {
+    "file": "glossary.html",
+    "page": {
+      "name": "glossary"
+    },
+    "title": "JSTQB 用語集｜テスドリ",
+    "description": "JSTQBシラバスのテスト用語を独自に解説。単体テスト・結合テスト・デグレなど、現場での呼び方とシラバスの用語の対応もわかります。",
+    "nav": "glossary",
+    "ads": true,
+    "body": "glossary.html"
+  },
+  {
+    "file": "howto.html",
+    "page": {
+      "name": "howto"
+    },
+    "title": "使い方｜テスドリ",
+    "description": "問題演習・模擬試験（見直しマーク、中断と再開）・問題解説・用語集の使い方と、キーボード操作、学習記録の保存について。",
+    "ads": true,
+    "body": "howto.html"
+  },
+  {
+    "file": "faq.html",
+    "page": {
+      "name": "faq"
+    },
+    "title": "よくある質問｜テスドリ",
+    "description": "実際の試験問題なのか、対応シラバス、模擬試験の点数の目安、成績の保存など、よくある質問への回答です。",
+    "ads": true,
+    "body": "faq.html"
+  },
+  {
+    "file": "operator.html",
+    "page": {
+      "name": "operator"
+    },
+    "title": "運営者情報｜テスドリ",
+    "description": "テスドリの運営者と、サイトの目的・問題の作り方について。",
+    "ads": true,
+    "body": "operator.html"
+  },
+  {
+    "file": "contact.html",
+    "page": {
+      "name": "contact"
+    },
+    "title": "お問い合わせ｜テスドリ",
+    "description": "テスドリへのお問い合わせ（問題・解説の誤りのご指摘、不具合のご報告、ご要望）はこちらから。",
+    "ads": true,
+    "body": "contact.html"
+  },
+  {
+    "file": "changelog.html",
+    "page": {
+      "name": "changelog"
+    },
+    "title": "更新履歴｜テスドリ",
+    "description": "テスドリの問題の追加・修正、機能の追加の記録です。",
+    "ads": true,
+    "body": "changelog.html"
+  },
+  {
+    "file": "privacy.html",
+    "page": {
+      "name": "privacy"
+    },
+    "title": "プライバシーポリシー・免責事項｜テスドリ",
+    "description": "テスドリのプライバシーポリシーと免責事項。",
+    "ads": true,
+    "body": "privacy.html"
+  },
+  {
+    "file": "explain-fl-A.html",
+    "page": {
+      "name": "explain-set",
+      "exam": "fl",
+      "set": "A"
+    },
+    "title": "JSTQB Foundation Level（FL） 模擬試験セットAの問題と解説｜テスドリ",
+    "description": "JSTQB Foundation Level（FL）の模擬試験セットAの全問題と、正解・解説の一覧です。",
+    "nav": "explain",
+    "ads": true,
+    "body": "explain-set.html"
+  },
+  {
+    "file": "explain-fl-B.html",
+    "page": {
+      "name": "explain-set",
+      "exam": "fl",
+      "set": "B"
+    },
+    "title": "JSTQB Foundation Level（FL） 模擬試験セットBの問題と解説｜テスドリ",
+    "description": "JSTQB Foundation Level（FL）の模擬試験セットBの全問題と、正解・解説の一覧です。",
+    "nav": "explain",
+    "ads": true,
+    "body": "explain-set.html"
+  },
+  {
+    "file": "explain-fl-C.html",
+    "page": {
+      "name": "explain-set",
+      "exam": "fl",
+      "set": "C"
+    },
+    "title": "JSTQB Foundation Level（FL） 模擬試験セットCの問題と解説｜テスドリ",
+    "description": "JSTQB Foundation Level（FL）の模擬試験セットCの全問題と、正解・解説の一覧です。",
+    "nav": "explain",
+    "ads": true,
+    "body": "explain-set.html"
+  },
+  {
+    "file": "explain-fl-D.html",
+    "page": {
+      "name": "explain-set",
+      "exam": "fl",
+      "set": "D"
+    },
+    "title": "JSTQB Foundation Level（FL） 模擬試験セットDの問題と解説｜テスドリ",
+    "description": "JSTQB Foundation Level（FL）の模擬試験セットDの全問題と、正解・解説の一覧です。",
+    "nav": "explain",
+    "ads": true,
+    "body": "explain-set.html"
+  },
+  {
+    "file": "explain-fl-E.html",
+    "page": {
+      "name": "explain-set",
+      "exam": "fl",
+      "set": "E"
+    },
+    "title": "JSTQB Foundation Level（FL） 模擬試験セットEの問題と解説｜テスドリ",
+    "description": "JSTQB Foundation Level（FL）の模擬試験セットEの全問題と、正解・解説の一覧です。",
+    "nav": "explain",
+    "ads": true,
+    "body": "explain-set.html"
+  },
+  {
+    "file": "explain-tm-A.html",
+    "page": {
+      "name": "explain-set",
+      "exam": "tm",
+      "set": "A"
+    },
+    "title": "JSTQB Advanced Level テストマネジメント（AL TM） 模擬試験セットAの問題と解説｜テスドリ",
+    "description": "JSTQB Advanced Level テストマネジメント（AL TM）の模擬試験セットAの全問題と、正解・解説の一覧です。",
+    "nav": "explain",
+    "ads": true,
+    "body": "explain-set.html"
+  },
+  {
+    "file": "explain-tm-B.html",
+    "page": {
+      "name": "explain-set",
+      "exam": "tm",
+      "set": "B"
+    },
+    "title": "JSTQB Advanced Level テストマネジメント（AL TM） 模擬試験セットBの問題と解説｜テスドリ",
+    "description": "JSTQB Advanced Level テストマネジメント（AL TM）の模擬試験セットBの全問題と、正解・解説の一覧です。",
+    "nav": "explain",
+    "ads": true,
+    "body": "explain-set.html"
+  },
+  {
+    "file": "explain-tm-C.html",
+    "page": {
+      "name": "explain-set",
+      "exam": "tm",
+      "set": "C"
+    },
+    "title": "JSTQB Advanced Level テストマネジメント（AL TM） 模擬試験セットCの問題と解説｜テスドリ",
+    "description": "JSTQB Advanced Level テストマネジメント（AL TM）の模擬試験セットCの全問題と、正解・解説の一覧です。",
+    "nav": "explain",
+    "ads": true,
+    "body": "explain-set.html"
+  },
+  {
+    "file": "explain-tm-D.html",
+    "page": {
+      "name": "explain-set",
+      "exam": "tm",
+      "set": "D"
+    },
+    "title": "JSTQB Advanced Level テストマネジメント（AL TM） 模擬試験セットDの問題と解説｜テスドリ",
+    "description": "JSTQB Advanced Level テストマネジメント（AL TM）の模擬試験セットDの全問題と、正解・解説の一覧です。",
+    "nav": "explain",
+    "ads": true,
+    "body": "explain-set.html"
+  },
+  {
+    "file": "404.html",
+    "page": {
+      "name": "notfound"
+    },
+    "title": "ページが見つかりません｜テスドリ",
+    "description": "お探しのページは見つかりませんでした。",
+    "noindex": true,
+    "ads": false,
+    "body": "404.html"
+  }
+]
